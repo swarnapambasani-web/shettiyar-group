@@ -3,7 +3,7 @@ services:
     name: shettiyar-group
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     # To persist new /admin uploads and quotation enquiries across container restarts,
@@ -13,6 +13,8 @@ services:
     #   mountPath: /var/data
     #   sizeGB: 2
     envVars:
+      - key: NODE_VERSION
+        value: "24"
       - key: NODE_ENV
         value: production
       - key: HOST
