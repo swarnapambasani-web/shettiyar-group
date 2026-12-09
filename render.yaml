@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: shettiyar-group
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # To persist new /admin uploads and quotation enquiries across container restarts,
+    # upgrade `plan` to `starter` and uncomment the persistent disk + STORAGE_ROOT below:
+    # disk:
+    #   name: shettiyar-storage
+    #   mountPath: /var/data
+    #   sizeGB: 2
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      # - key: STORAGE_ROOT
+      #   value: /var/data
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

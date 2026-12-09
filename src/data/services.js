@@ -1,0 +1,270 @@
+import { media } from './media';
+
+/**
+ * Confirmed Services — SHETTIYAR GROUP
+ *
+ * Includes the 7 confirmed event categories plus Content Marketing and Influencer Marketing.
+ * MICE & Business Events remains gated by `confirmed: false` until confirmed.
+ */
+export const allServices = [
+  {
+    id: 'corporate-events',
+    number: '01',
+    category: 'Corporate Events',
+    tag: 'Business & Leadership',
+    title: 'Corporate Events',
+    subtitle: 'Conferences, awards nights, town halls & executive hospitality',
+    shortDescription:
+      'Structured planning and stage production for corporate summits, annual meets, awards evenings, and formal business dinners.',
+    description:
+      'SHETTIYAR GROUP supports organisations with end-to-end planning for conferences, annual general meetings, recognition nights, and executive dinners—ensuring brand consistency, punctual scheduling, and attentive guest hospitality.',
+    image: media.corporateBanquet,
+    alt: 'Formal corporate banquet seating arranged with warm gold lighting',
+    sectionTone: 'charcoal',
+    layout: 'split-left',
+    icon: 'calendar',
+    confirmed: true,
+    includes: [
+      'Stage design & brand-aligned venue styling',
+      'Audio-visual systems, LED backdrops & lighting cues',
+      'Speaker coordination & run-of-show management',
+      'Registration desks & delegate wayfinding',
+      'Formal banquet & hospitality arrangements',
+      'On-site vendor & timeline supervision',
+    ],
+  },
+  {
+    id: 'weddings-celebrations',
+    number: '02',
+    category: 'Weddings & Celebrations',
+    tag: 'Personal Milestones',
+    title: 'Weddings & Celebrations',
+    subtitle: 'Weddings, receptions, engagements & family milestones',
+    shortDescription:
+      'Thoughtful wedding planning, ceremony styling, reception production, and seamless guest coordination for families.',
+    description:
+      'From intimate engagements and anniversary dinners to multi-day weddings and receptions, we manage spatial design, floral aesthetics, ritual schedules, and guest hospitality so families can celebrate without operational stress.',
+    image: media.weddingArch,
+    alt: 'Wedding ceremony aisle styled with white florals and gold seating',
+    sectionTone: 'obsidian',
+    layout: 'split-right',
+    icon: 'rings',
+    confirmed: true,
+    includes: [
+      'Venue styling, floral concepts & mandap or stage setups',
+      'Ceremony, sangeet & reception schedule planning',
+      'Guest welcome desks, RSVP tracking & hospitality flow',
+      'Sound, ambient lighting & entertainment coordination',
+      'Catering & vendor schedule alignment',
+      'Dedicated on-ground event coordinators',
+    ],
+  },
+  {
+    id: 'college-events',
+    number: '03',
+    category: 'College Events',
+    tag: 'Campus Productions',
+    title: 'College Events',
+    subtitle: 'Cultural festivals, convocations, symposiums & student nights',
+    shortDescription:
+      'High-energy stage production, artist logistics, and crowd-ready coordination for university fests and institutional ceremonies.',
+    description:
+      'We work with universities, colleges, and student committees to execute annual cultural fests, technical symposiums, and formal convocations with reliable stage engineering, clear crowd flow, and disciplined scheduling.',
+    image: media.hangingLights,
+    alt: 'Outdoor campus evening stage beneath warm canopy lights',
+    sectionTone: 'charcoal',
+    layout: 'split-left',
+    icon: 'graduation',
+    confirmed: true,
+    includes: [
+      'Main stage trussing, concert audio & lighting rigs',
+      'Artist & performer hospitality and stage scheduling',
+      'Sponsor zones, campus branding & stall layouts',
+      'Crowd movement planning, barricading & safety checks',
+      'Convocation seating, podiums & AV coverage',
+      'Committee & institutional vendor coordination',
+    ],
+  },
+  {
+    id: 'brand-activations',
+    number: '04',
+    category: 'Brand Activations',
+    tag: 'Experiential Engagement',
+    title: 'Brand Activations',
+    subtitle: 'Immersive brand installations, pop-ups & live audience experiences',
+    shortDescription:
+      'Interactive physical experiences and custom installations built to connect audiences directly with your brand story.',
+    description:
+      'Brand Activations focus on depth of experience—transforming spaces into memorable, interactive brand environments through custom spatial builds, sensory touchpoints, and curated live participation.',
+    image: media.cocktailReception,
+    alt: 'Curated hospitality bar installation for an evening brand activation',
+    sectionTone: 'obsidian',
+    layout: 'split-right',
+    icon: 'sparkles',
+    confirmed: true,
+    includes: [
+      'Custom experiential zone & installation fabrication',
+      'Interactive photo moments & participatory touchpoints',
+      'Sensory hospitality lounges & thematic styling',
+      'On-ground host briefing & brand immersion standards',
+      'Venue permissions & installation safety compliance',
+      'Live engagement flow & post-event visual wrap',
+    ],
+  },
+  {
+    id: 'promotional-events',
+    number: '05',
+    category: 'Promotional Events',
+    tag: 'Outreach & Roadshows',
+    title: 'Promotional Events',
+    subtitle: 'Roadshows, retail promotions, sampling drives & public outreach',
+    shortDescription:
+      'Targeted promotional campaigns, mall kiosks, and multi-location roadshows designed to maximise visibility and footfall.',
+    description:
+      'Distinct from deep experiential activations, Promotional Events prioritise broad reach, campaign consistency, and rapid deployment across high-footfall retail hubs, corporate parks, and public venues.',
+    image: media.floralCandles,
+    alt: 'Styled promotional display table with warm lighting and curated presentation',
+    sectionTone: 'charcoal',
+    layout: 'split-left',
+    icon: 'megaphone',
+    confirmed: true,
+    includes: [
+      'Promotional kiosks, roadshow setups & branded counters',
+      'Mall, high-street & public venue scheduling',
+      'Trained promotional staff & emcee coordination',
+      'Sampling distribution & visitor registration workflows',
+      'Rapid overnight setup & multi-site logistics',
+      'Daily campaign readiness & inventory tracking',
+    ],
+  },
+  {
+    id: 'government-events',
+    number: '06',
+    category: 'Government Events',
+    tag: 'Public & Institutional',
+    title: 'Government Events',
+    subtitle: 'Civic ceremonies, public summits, conferences & official functions',
+    shortDescription:
+      'Protocol-compliant event management for civic programmes, public-sector conferences, and official institutional gatherings.',
+    description:
+      'Public and government functions demand strict adherence to protocol, security coordination, accessibility, and punctual execution. We deliver structured staging, seating, and operational support tailored to institutional standards.',
+    image: media.whiteFloralHall,
+    alt: 'Formal white floral hall arranged for an institutional ceremonial gathering',
+    sectionTone: 'obsidian',
+    layout: 'split-right',
+    icon: 'landmark',
+    confirmed: true,
+    includes: [
+      'Protocol-aligned seating, dais & VIP reception planning',
+      'Clear public address, translation & conference AV setups',
+      'Signage, accreditation desks & security coordination support',
+      'Weather-resilient tenting, staging & power backups',
+      'Press briefing areas & ceremonial schedule control',
+      'Documented vendor & compliance checklists',
+    ],
+  },
+  {
+    id: 'entertainment-events',
+    number: '07',
+    category: 'Entertainment Events',
+    tag: 'Live Shows & Galas',
+    title: 'Entertainment Events',
+    subtitle: 'Live concerts, cultural evenings, talent showcases & curated shows',
+    shortDescription:
+      'Dynamic live entertainment production uniting stage acoustics, show lighting, artist management, and audience experience.',
+    description:
+      'Whether producing a ticketed live music evening, cultural showcase, or private gala entertainment, SHETTIYAR GROUP coordinates technical stage riders, show calling, and seamless audience flow from doors open to curtain call.',
+    image: media.eveningReception,
+    alt: 'Illuminated evening venue prepared for a live entertainment showcase',
+    sectionTone: 'charcoal',
+    layout: 'split-left',
+    icon: 'music',
+    confirmed: true,
+    includes: [
+      'Performance stage fabrication, audio & show lighting',
+      'Talent, band & MC scheduling and backstage hospitality',
+      'Technical soundcheck & cue-to-cue show calling',
+      'Ticketing entry lanes, hospitality zones & VIP seating',
+      'Power redundancy & stage safety management',
+      'Smooth audience entry, seating & exit coordination',
+    ],
+  },
+  {
+    id: 'content-marketing',
+    number: '08',
+    category: 'Content Marketing',
+    tag: 'Storytelling & Media',
+    title: 'Content Marketing',
+    subtitle: 'Campaign narratives, event storytelling & visual media production',
+    shortDescription:
+      'Strategic content planning, brand storytelling, and multi-format visual assets that extend the reach of your campaigns and events.',
+    description:
+      'SHETTIYAR GROUP helps brands turn live moments and campaign themes into purposeful narratives—planning editorial calendars, on-site photo and video capture, social-first recap edits, and consistent brand messaging.',
+    image: media.engagementStage,
+    alt: 'Draped event backdrop and lighting staged for editorial visual capture',
+    sectionTone: 'obsidian',
+    layout: 'split-right',
+    icon: 'film',
+    confirmed: true,
+    includes: [
+      'Campaign content strategy & editorial messaging pillars',
+      'Pre-event teasers, live coverage & post-event recap films',
+      'Photography direction & curated social media asset kits',
+      'Brand-aligned copywriting for digital & event touchpoints',
+      'On-site media capture schedules & shot-list coordination',
+      'Consistent cross-channel creative packaging',
+    ],
+  },
+  {
+    id: 'influencer-marketing',
+    number: '09',
+    category: 'Influencer Marketing',
+    tag: 'Creator Partnerships',
+    title: 'Influencer Marketing',
+    subtitle: 'Creator collaborations, campaign management & live event hosting',
+    shortDescription:
+      'Structured creator selection, campaign briefing, and on-ground influencer hospitality to amplify brand credibility and audience reach.',
+    description:
+      'We connect brands with relevant digital creators and regional voices—managing creator shortlisting, deliverable briefs, on-site event hosting, and coordinated campaign rollouts that feel authentic to both creator and audience.',
+    image: media.champagnePour,
+    alt: 'Curated hospitality reception experience for VIP guests and creators',
+    sectionTone: 'charcoal',
+    layout: 'split-left',
+    icon: 'share',
+    confirmed: true,
+    includes: [
+      'Niche & regional creator shortlisting aligned to audience fit',
+      'Campaign creative briefs, talking points & posting schedules',
+      'Dedicated creator invitations, RSVPs & VIP event hosting',
+      'On-site content zones styled for effortless creator capture',
+      'Deliverable tracking & timeline coordination',
+      'Integrated campaign alignment with live brand events',
+    ],
+  },
+  {
+    id: 'mice-business-events',
+    number: '10',
+    category: 'MICE & Business Events',
+    tag: 'Business Travel & Expos',
+    title: 'MICE & Business Events',
+    subtitle: 'Meetings, incentives, conferences & business exhibitions',
+    shortDescription:
+      'End-to-end coordination for corporate meetings, incentive programmes, conferences, and trade exhibitions.',
+    description:
+      'Comprehensive planning for business delegations—covering plenary halls, breakout sessions, exhibition pavilions, and delegate hospitality logistics.',
+    image: media.heroBanquet,
+    alt: 'Expansive ballroom configured for a business conference and gala',
+    sectionTone: 'obsidian',
+    layout: 'split-right',
+    icon: 'users',
+    confirmed: false, // Enable only when confirmed by SHETTIYAR GROUP
+    includes: [
+      'Plenary conference staging & breakout room setups',
+      'Exhibition stall architecture & sponsor coordination',
+      'Delegate registration desks & hospitality logistics',
+      'Gala networking dinners & cultural evenings',
+    ],
+  },
+];
+
+export const servicesData = allServices.filter((s) => s.confirmed);

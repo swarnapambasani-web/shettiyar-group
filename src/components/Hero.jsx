@@ -1,0 +1,86 @@
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { BrandMark } from './BrandMark';
+import { scrollToSection, siteConfig } from '../data/siteConfig';
+import { media } from '../data/media';
+
+export function HomeHero() {
+  return (
+    <section className="hero" id="home" aria-label="Home">
+      <div className="hero__media">
+        <img
+          src={media.heroBanquet}
+          alt="Event ballroom illuminated by chandeliers and warm golden stage lighting"
+          fetchPriority="high"
+        />
+        <div className="hero__scrim" />
+      </div>
+
+      <div className="container hero__content">
+        <motion.div
+          className="hero__grid"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div>
+            <div className="hero__brand-badge">
+              <BrandMark size={30} />
+              <span className="hero__brand-name">{siteConfig.brandName}</span>
+              <span className="hero__brand-cat">{siteConfig.brandSub}</span>
+            </div>
+
+            <h1 className="hero__title">
+              <span className="gold-gradient-text">{siteConfig.heroHeadline}</span>
+            </h1>
+            <p className="hero__subtitle">{siteConfig.subTagline}</p>
+
+            <div className="hero__actions">
+              <a
+                href="#services"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('services');
+                }}
+                className="btn btn--outline-gold"
+              >
+                EXPLORE OUR SERVICES
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="#quote-form"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('quote-form');
+                }}
+                className="btn btn--gold"
+              >
+                PLAN YOUR EVENT
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <aside className="hero__meta">
+            <span className="hero__meta-label">Planning · Precision · Execution</span>
+            <p className="hero__meta-text">
+              Structured event management, spatial styling, technical coordination, and brand
+              campaigns tailored to your brief.
+            </p>
+            <div className="gold-rule" />
+            <div
+              style={{
+                fontSize: '0.76rem',
+                color: 'var(--color-gold-champagne)',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Event Management &amp; Brand Campaigns
+            </div>
+          </aside>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

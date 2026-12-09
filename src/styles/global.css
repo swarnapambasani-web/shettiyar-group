@@ -1,0 +1,418 @@
+/* ==========================================================================
+   SHETTIYAR GROUP — GLOBAL BLACK & GOLD LUXURY DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  /* Official Black & Gold Luxury Palette */
+  --color-black: #080808;
+  --color-charcoal: #171717;
+  --color-charcoal-elevated: #1f1f1f;
+  --color-gold: #c9a13b;
+  --color-gold-champagne: #e5c77a;
+  --color-gold-deep: #9b7822;
+  --color-ivory: #f5f0e6;
+  --color-ivory-soft: #ebe3d3;
+  --color-white: #ffffff;
+
+  /* Text Tokens */
+  --text-light: #ffffff;
+  --text-ivory: #f5f0e6;
+  --text-light-muted: rgba(245, 240, 230, 0.72);
+  --text-dark: #080808;
+  --text-dark-muted: #4a453d;
+
+  /* Borders & Hairlines */
+  --border-gold: rgba(201, 161, 59, 0.34);
+  --border-gold-strong: rgba(229, 199, 122, 0.62);
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(8, 8, 8, 0.14);
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1320px;
+  --container-narrow: 920px;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --section-pad-top: clamp(2rem, 3.5vw, 2.75rem);
+  --section-pad-bottom: clamp(3.25rem, 5.5vw, 4.75rem);
+  --nav-offset: 66px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.35s var(--ease-editorial);
+  --transition-image: 0.85s var(--ease-editorial);
+
+  /* Elevation */
+  --shadow-gold: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 161, 59, 0.22);
+  --shadow-soft: 0 18px 45px rgba(8, 8, 8, 0.14);
+  --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-offset);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-ivory);
+  background-color: var(--color-black);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-black);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold-champagne);
+  outline-offset: 3px;
+}
+
+/* Container & Section Themes */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
+  position: relative;
+  scroll-margin-top: var(--nav-offset);
+}
+
+.section--black {
+  background-color: var(--color-black);
+  color: var(--text-ivory);
+}
+
+.section--charcoal {
+  background-color: var(--color-charcoal);
+  color: var(--text-ivory);
+}
+
+.section--ivory {
+  background-color: var(--color-ivory);
+  color: var(--text-dark);
+}
+
+.section--white {
+  background-color: var(--color-white);
+  color: var(--text-dark);
+}
+
+/* Gold Typography & Ornamental Utilities */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-champagne);
+  margin-bottom: 1.15rem;
+}
+
+.eyebrow--dark {
+  color: var(--color-gold-deep);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-champagne));
+}
+
+.display-title {
+  font-size: clamp(2.65rem, 5.4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  font-size: clamp(2.15rem, 4vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.7;
+  max-width: 58ch;
+}
+
+.serif-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold-champagne);
+}
+
+.section--ivory .serif-italic,
+.section--white .serif-italic {
+  color: var(--color-gold-deep);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-champagne) 0%,
+    var(--color-gold) 52%,
+    #a88024 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-gold) 35%,
+    var(--color-gold-champagne) 50%,
+    var(--color-gold) 65%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
+/* Luxury Gold & Black Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: transform var(--transition-base),
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--gold {
+  background: linear-gradient(135deg, var(--color-gold-champagne) 0%, var(--color-gold) 100%);
+  color: var(--color-black);
+  border-color: var(--color-gold-champagne);
+  box-shadow: 0 10px 28px rgba(201, 161, 59, 0.24);
+}
+
+.btn--gold:hover {
+  background: linear-gradient(135deg, #f0d792 0%, var(--color-gold-champagne) 100%);
+  box-shadow: 0 14px 36px rgba(201, 161, 59, 0.36);
+}
+
+.btn--dark {
+  background-color: var(--color-black);
+  color: var(--color-gold-champagne);
+  border-color: var(--color-gold);
+}
+
+.btn--dark:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.btn--outline-gold {
+  background-color: rgba(8, 8, 8, 0.45);
+  color: var(--color-gold-champagne);
+  border-color: var(--color-gold);
+}
+
+.btn--outline-gold:hover {
+  background: linear-gradient(135deg, var(--color-gold-champagne) 0%, var(--color-gold) 100%);
+  color: var(--color-black);
+  border-color: var(--color-gold-champagne);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--color-black);
+  border-color: rgba(8, 8, 8, 0.35);
+}
+
+.btn--outline-dark:hover {
+  background-color: var(--color-black);
+  color: var(--color-gold-champagne);
+  border-color: var(--color-black);
+}
+
+.btn--sm {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.76rem;
+}
+
+/* Subtle Image Frame Hover */
+.media-frame {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  position: relative;
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--border-gold);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-image);
+}
+
+.media-frame:hover img,
+.group-hover:hover .media-frame img {
+  transform: scale(1.045);
+}
+
+/* Notice Pill & Banner */
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-champagne);
+  background: rgba(201, 161, 59, 0.08);
+}
+
+.section--ivory .demo-pill,
+.section--white .demo-pill,
+.event-modal .demo-pill {
+  color: var(--color-gold-deep);
+  border-color: var(--color-gold);
+  background: rgba(201, 161, 59, 0.12);
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold);
+  background-color: rgba(201, 161, 59, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Page Skip Helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .demo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
