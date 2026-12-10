@@ -195,11 +195,15 @@ export function initDatabase({ rootDir, dataDir, uploadsDir }) {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
-    const driveSeedManifest = path.join(rootDir, 'server', 'seed-drive', 'manifest.json');
+    const publicSeedDir = path.join(rootDir, 'public', 'seed-drive');
+    const serverSeedDir = path.join(rootDir, 'server', 'seed-drive');
+    const driveSeedDir = fs.existsSync(path.join(publicSeedDir, 'manifest.json'))
+      ? publicSeedDir
+      : serverSeedDir;
+    const driveSeedManifest = path.join(driveSeedDir, 'manifest.json');
     const now = new Date().toISOString();
 
     if (fs.existsSync(driveSeedManifest)) {
-      const driveSeedDir = path.join(rootDir, 'server', 'seed-drive');
       const driveDestDir = path.join(uploadsDir, 'drive');
       fs.mkdirSync(driveDestDir, { recursive: true });
       const items = JSON.parse(fs.readFileSync(driveSeedManifest, 'utf8'));

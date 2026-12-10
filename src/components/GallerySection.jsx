@@ -30,21 +30,53 @@ export function GallerySection() {
 
     async function fetchGallery() {
       setLoading(true);
+      const mergeWithSamples = (primaryItems) => {
+        const coveredCategories = new Set(primaryItems.map((it) => it.category));
+        const supplementarySamples = gallerySamples.filter(
+          (s) => !coveredCategories.has(s.category)
+        );
+        return primaryItems.length > 0 ? [...primaryItems, ...supplementarySamples] : gallerySamples;
+      };
+
       try {
-        const res = await fetch('/api/gallery');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch('/api/gallery', { signal: controller.signal }).finally(() =>
+          clearTimeout(timer)
+        );
         if (!res.ok) throw new Error(`Status ${res.status}`);
         const data = await res.json();
         if (!active) return;
         const apiItems = Array.isArray(data.items) ? data.items : [];
-        // Merge live uploaded photos first; fill any empty categories with curated samples
-        const coveredCategories = new Set(apiItems.map((it) => it.category));
-        const supplementarySamples = gallerySamples.filter(
-          (s) => !coveredCategories.has(s.category)
-        );
-        setItems(apiItems.length > 0 ? [...apiItems, ...supplementarySamples] : gallerySamples);
+        if (apiItems.length > 0) {
+          setItems(mergeWithSamples(apiItems));
+          return;
+        }
+        throw new Error('Empty API gallery list');
       } catch {
-        if (!active) return;
-        setItems(gallerySamples);
+        try {
+          const manifestRes = await fetch('/seed-drive/manifest.json');
+          if (!manifestRes.ok) throw new Error(`Manifest ${manifestRes.status}`);
+          const manifest = await manifestRes.json();
+          if (!active) return;
+          const driveItems = Array.isArray(manifest)
+            ? manifest
+                .filter((item) => item.published !== 0)
+                .map((item) => ({
+                  id: item.id,
+                  title: item.title,
+                  category: item.category,
+                  caption: item.description || '',
+                  src: `/seed-drive/${item.image_file}`,
+                  thumbnailUrl: `/seed-drive/${item.thumbnail_file || item.image_file}`,
+                  span: item.span || 'span-4',
+                }))
+            : [];
+          setItems(mergeWithSamples(driveItems));
+        } catch {
+          if (!active) return;
+          setItems(gallerySamples);
+        }
       } finally {
         if (active) setLoading(false);
       }
