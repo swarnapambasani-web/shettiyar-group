@@ -11,11 +11,11 @@ export function HowWeWork({ tone = 'charcoal' }) {
       <div className="container">
         <Reveal>
           <div className="how-we-work__header">
-            <span className={`eyebrow ${isIvory ? 'eyebrow--dark' : ''}`}>Our Process</span>
+            <span className={`eyebrow ${isIvory ? 'eyebrow--dark' : ''}`}>Delivery Rhythm</span>
             <h2 className="section-title">How We Work</h2>
             <p className="how-we-work__subtitle">
-              A structured four-stage workflow designed to keep creative direction, logistics, and
-              on-site execution aligned from initial briefing to event delivery.
+              Four clear checkpoints from initial briefing to post-show wrap—keeping budgets,
+              stagecraft, and on-site accountability transparent at every turn.
             </p>
           </div>
         </Reveal>

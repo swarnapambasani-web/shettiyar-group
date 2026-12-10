@@ -30,38 +30,33 @@ export function Footer() {
                 </div>
               </div>
               <p className="footer__tagline">“{siteConfig.tagline}”</p>
-              <div className="footer__socials" aria-label="Social Media Channels">
-                {siteConfig.socials.map((soc) => {
-                  const Icon =
-                    soc.name === 'Instagram'
-                      ? InstagramIcon
-                      : soc.name === 'LinkedIn'
-                        ? LinkedinIcon
-                        : YoutubeIcon;
-                  return soc.href ? (
-                    <a
-                      key={soc.name}
-                      href={soc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footer__social-btn"
-                      aria-label={soc.name}
-                      title={soc.handle}
-                    >
-                      <Icon size={17} />
-                    </a>
-                  ) : (
-                    <span
-                      key={soc.name}
-                      className="footer__social-btn footer__social-btn--pending"
-                      aria-label={`${soc.name} — ${soc.handle}`}
-                      title={`${soc.name}: ${soc.handle}`}
-                    >
-                      <Icon size={17} />
-                    </span>
-                  );
-                })}
-              </div>
+              {siteConfig.socials.some((soc) => Boolean(soc.href)) && (
+                <div className="footer__socials" aria-label="Social Media Channels">
+                  {siteConfig.socials
+                    .filter((soc) => Boolean(soc.href))
+                    .map((soc) => {
+                      const Icon =
+                        soc.name === 'Instagram'
+                          ? InstagramIcon
+                          : soc.name === 'LinkedIn'
+                            ? LinkedinIcon
+                            : YoutubeIcon;
+                      return (
+                        <a
+                          key={soc.name}
+                          href={soc.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="footer__social-btn"
+                          aria-label={soc.name}
+                          title={soc.handle}
+                        >
+                          <Icon size={17} />
+                        </a>
+                      );
+                    })}
+                </div>
+              )}
             </div>
 
             <div>
@@ -87,42 +82,43 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="footer__heading">Contact Details</h3>
-              <ul className="footer__links">
-                <li style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
-                  <Mail
-                    size={16}
-                    style={{ flexShrink: 0, marginTop: '3px', color: 'var(--color-gold-champagne)' }}
-                  />
-                  {email ? (
-                    <a href={`mailto:${email}`}>{email}</a>
-                  ) : (
-                    <span>Awaiting verified email</span>
+              <h3 className="footer__heading">Briefing Desk</h3>
+              {email || (phoneDisplay && phoneRaw) || addressLine1 || addressLine2 ? (
+                <ul className="footer__links">
+                  {email && (
+                    <li style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
+                      <Mail
+                        size={16}
+                        style={{ flexShrink: 0, marginTop: '3px', color: 'var(--color-gold-champagne)' }}
+                      />
+                      <a href={`mailto:${email}`}>{email}</a>
+                    </li>
                   )}
-                </li>
-                <li style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
-                  <Phone
-                    size={16}
-                    style={{ flexShrink: 0, marginTop: '3px', color: 'var(--color-gold-champagne)' }}
-                  />
-                  {phoneDisplay && phoneRaw ? (
-                    <a href={`tel:${phoneRaw}`}>{phoneDisplay}</a>
-                  ) : (
-                    <span>Awaiting verified phone</span>
+                  {phoneDisplay && phoneRaw && (
+                    <li style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
+                      <Phone
+                        size={16}
+                        style={{ flexShrink: 0, marginTop: '3px', color: 'var(--color-gold-champagne)' }}
+                      />
+                      <a href={`tel:${phoneRaw}`}>{phoneDisplay}</a>
+                    </li>
                   )}
-                </li>
-                <li style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
-                  <MapPin
-                    size={16}
-                    style={{ flexShrink: 0, marginTop: '3px', color: 'var(--color-gold-champagne)' }}
-                  />
-                  <span>
-                    {addressLine1 || addressLine2
-                      ? [addressLine1, addressLine2].filter(Boolean).join(', ')
-                      : 'Awaiting verified address'}
-                  </span>
-                </li>
-              </ul>
+                  {(addressLine1 || addressLine2) && (
+                    <li style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
+                      <MapPin
+                        size={16}
+                        style={{ flexShrink: 0, marginTop: '3px', color: 'var(--color-gold-champagne)' }}
+                      />
+                      <span>{[addressLine1, addressLine2].filter(Boolean).join(', ')}</span>
+                    </li>
+                  )}
+                </ul>
+              ) : (
+                <p className="footer__desc">
+                  Monday – Saturday · Scheduled Briefings &amp; Quotation Desk. Direct office lines
+                  shared upon enquiry.
+                </p>
+              )}
               <div style={{ marginTop: '1.35rem' }}>
                 <a
                   href="#quote-form"

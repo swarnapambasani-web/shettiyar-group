@@ -9,8 +9,8 @@ export const siteConfig = {
   brandSub: 'EVENT MANAGEMENT',
   heroHeadline: 'Creating Experiences. Crafting Memories.',
   subTagline:
-    'From corporate gatherings to unforgettable celebrations, SHETTIYAR GROUP brings ideas to life through thoughtful planning and seamless event execution.',
-  tagline: 'Thoughtful planning. Seamless execution.',
+    'Live spectacles, architectural hospitality, and creator-driven brand campaigns shaped with precision.',
+  tagline: 'Built around the room, the brand, and the moment.',
 
   contact: {
     email: null,
@@ -26,7 +26,7 @@ export const siteConfig = {
       'Event Days: Dedicated On-Site Operations',
     ],
     pendingNotice:
-      'Official phone, WhatsApp, email, and office address are awaiting confirmation from SHETTIYAR GROUP.',
+      'Direct phone, WhatsApp, and studio desk details are shared directly upon enquiry confirmation.',
   },
 
   quotationEndpoint: '/api/quotes',

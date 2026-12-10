@@ -19,9 +19,9 @@ export function ServicesSection({ onSelectService }) {
         <Reveal>
           <div className="services-showcase__header">
             <div>
-              <span className="eyebrow">Our Services</span>
+              <span className="eyebrow">Capabilities</span>
               <h2 className="section-title">
-                Dedicated <span className="serif-italic">event &amp; marketing</span> capabilities
+                Nine focused <span className="serif-italic">event &amp; campaign</span> practices
               </h2>
               <p
                 style={{
@@ -31,8 +31,8 @@ export function ServicesSection({ onSelectService }) {
                   lineHeight: 1.7,
                 }}
               >
-                Select any service below to inspect what it involves and request a tailored
-                quotation.
+                Every format carries its own audience dynamics, technical demands, and pace. Select a
+                practice to review what sits inside our mandate.
               </p>
             </div>
           </div>

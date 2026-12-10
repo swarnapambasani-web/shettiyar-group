@@ -21,6 +21,7 @@ export function ContactSection({ preselectedEventType = '' }) {
   const hasWhatsapp = Boolean(whatsappRaw);
   const hasEmail = Boolean(email);
   const hasAddress = Boolean(addressLine1 || addressLine2);
+  const hasAnyDirectChannel = hasPhone || hasWhatsapp || hasEmail || hasAddress;
 
   const waHref = hasWhatsapp
     ? `https://wa.me/${whatsappRaw.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappPrefill)}`
@@ -32,16 +33,17 @@ export function ContactSection({ preselectedEventType = '' }) {
         <Reveal>
           <div style={{ maxWidth: '680px', marginBottom: '2.75rem' }}>
             <span className="eyebrow">Contact Us</span>
-            <h2 className="section-title">Plan your event with SHETTIYAR GROUP.</h2>
+            <h2 className="section-title">Start your brief with SHETTIYAR GROUP.</h2>
             <p style={{ color: 'var(--text-light-muted)', marginTop: '0.75rem', lineHeight: 1.7 }}>
-              Submit your event or campaign specifications below to receive a structured quotation.
+              Share your event date, guest scale, and preferred format below to initiate a tailored
+              proposal.
             </p>
           </div>
         </Reveal>
 
         <div className="contact-layout" id="quote-form">
           <aside className="contact-card">
-            <span className="eyebrow">Direct Contact</span>
+            <span className="eyebrow">Briefing Desk</span>
             <h3
               className="section-title"
               style={{ fontSize: '2rem', color: 'var(--color-white)', marginBottom: '0.75rem' }}
@@ -49,65 +51,59 @@ export function ContactSection({ preselectedEventType = '' }) {
               {siteConfig.brandName}
             </h3>
             <p style={{ color: 'var(--text-light-muted)', lineHeight: 1.7 }}>
-              Reach out for event planning consultations, campaign briefs, or quotation enquiries.
+              {hasAnyDirectChannel
+                ? 'Connect via our confirmed channels or complete the quotation brief opposite.'
+                : pendingNotice}
             </p>
 
             <div className="contact-info-list">
-              <div className="contact-info-item">
-                <Phone
-                  size={19}
-                  style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                />
-                <div>
-                  <div className="contact-info-label">Business Phone (Click to Call)</div>
-                  {hasPhone ? (
+              {hasPhone && (
+                <div className="contact-info-item">
+                  <Phone
+                    size={19}
+                    style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
+                  />
+                  <div>
+                    <div className="contact-info-label">Business Phone (Click to Call)</div>
                     <a href={`tel:${phoneRaw}`} className="contact-info-link">
                       {phoneDisplay}
                     </a>
-                  ) : (
-                    <div className="contact-info-pending">Awaiting verified business phone number</div>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="contact-info-item">
-                <Mail
-                  size={19}
-                  style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                />
-                <div>
-                  <div className="contact-info-label">Business Email</div>
-                  {hasEmail ? (
+              {hasEmail && (
+                <div className="contact-info-item">
+                  <Mail
+                    size={19}
+                    style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
+                  />
+                  <div>
+                    <div className="contact-info-label">Business Email</div>
                     <a href={`mailto:${email}`} className="contact-info-link">
                       {email}
                     </a>
-                  ) : (
-                    <div className="contact-info-pending">Awaiting verified business email address</div>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="contact-info-item">
-                <MapPin
-                  size={19}
-                  style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                />
-                <div>
-                  <div className="contact-info-label">Business Address</div>
-                  {hasAddress ? (
-                    <>
-                      {addressLine1 && <div>{addressLine1}</div>}
-                      {addressLine2 && (
-                        <div style={{ fontSize: '0.9rem', color: 'var(--text-light-muted)' }}>
-                          {addressLine2}
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <div className="contact-info-pending">Awaiting verified office address</div>
-                  )}
+              {hasAddress && (
+                <div className="contact-info-item">
+                  <MapPin
+                    size={19}
+                    style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
+                  />
+                  <div>
+                    <div className="contact-info-label">Business Address</div>
+                    {addressLine1 && <div>{addressLine1}</div>}
+                    {addressLine2 && (
+                      <div style={{ fontSize: '0.9rem', color: 'var(--text-light-muted)' }}>
+                        {addressLine2}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="contact-info-item">
                 <Clock
@@ -125,84 +121,66 @@ export function ContactSection({ preselectedEventType = '' }) {
               </div>
             </div>
 
-            <div className="contact-quick-actions">
-              {hasPhone && (
-                <a href={`tel:${phoneRaw}`} className="btn btn--outline-gold btn--sm">
-                  <Phone size={15} aria-hidden="true" />
-                  Call Now
-                </a>
-              )}
-              {hasWhatsapp ? (
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--gold btn--sm"
-                >
-                  <MessageCircle size={15} aria-hidden="true" />
-                  WhatsApp Us
-                </a>
-              ) : (
-                <span className="demo-pill">WhatsApp: Awaiting Number</span>
-              )}
-            </div>
-
-            {(!hasPhone || !hasEmail || !hasAddress || !hasWhatsapp) && (
-              <p
-                style={{
-                  marginTop: '1.1rem',
-                  fontSize: '0.82rem',
-                  lineHeight: 1.6,
-                  color: 'var(--text-light-muted)',
-                }}
-              >
-                {pendingNotice}
-              </p>
+            {(hasPhone || hasWhatsapp) && (
+              <div className="contact-quick-actions">
+                {hasPhone && (
+                  <a href={`tel:${phoneRaw}`} className="btn btn--outline-gold btn--sm">
+                    <Phone size={15} aria-hidden="true" />
+                    Call Now
+                  </a>
+                )}
+                {hasWhatsapp && (
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--gold btn--sm"
+                  >
+                    <MessageCircle size={15} aria-hidden="true" />
+                    WhatsApp Us
+                  </a>
+                )}
+              </div>
             )}
 
-            <div
-              style={{
-                paddingTop: '1.25rem',
-                marginTop: '1.25rem',
-                borderTop: '1px solid var(--border-gold)',
-              }}
-            >
-              <div className="contact-info-label" style={{ marginBottom: '0.75rem' }}>
-                Social Channels
+            {siteConfig.socials.some((soc) => Boolean(soc.href)) && (
+              <div
+                style={{
+                  paddingTop: '1.25rem',
+                  marginTop: '1.25rem',
+                  borderTop: '1px solid var(--border-gold)',
+                }}
+              >
+                <div className="contact-info-label" style={{ marginBottom: '0.75rem' }}>
+                  Social Channels
+                </div>
+                <div className="footer__socials" style={{ marginTop: 0 }}>
+                  {siteConfig.socials
+                    .filter((soc) => Boolean(soc.href))
+                    .map((soc) => {
+                      const Icon =
+                        soc.name === 'Instagram'
+                          ? InstagramIcon
+                          : soc.name === 'LinkedIn'
+                            ? LinkedinIcon
+                            : YoutubeIcon;
+                      return (
+                        <a
+                          key={soc.name}
+                          href={soc.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="footer__social-btn"
+                          aria-label={soc.name}
+                          title={soc.handle}
+                        >
+                          <Icon size={17} />
+                        </a>
+                      );
+                    })}
+                </div>
               </div>
-              <div className="footer__socials" style={{ marginTop: 0 }}>
-                {siteConfig.socials.map((soc) => {
-                  const Icon =
-                    soc.name === 'Instagram'
-                      ? InstagramIcon
-                      : soc.name === 'LinkedIn'
-                        ? LinkedinIcon
-                        : YoutubeIcon;
-                  return soc.href ? (
-                    <a
-                      key={soc.name}
-                      href={soc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footer__social-btn"
-                      aria-label={soc.name}
-                      title={soc.handle}
-                    >
-                      <Icon size={17} />
-                    </a>
-                  ) : (
-                    <span
-                      key={soc.name}
-                      className="footer__social-btn footer__social-btn--pending"
-                      aria-label={`${soc.name} — ${soc.handle}`}
-                      title={`${soc.name}: ${soc.handle}`}
-                    >
-                      <Icon size={17} />
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
+            )}
           </aside>
 
           <ContactForm preselectedEventType={preselectedEventType} />

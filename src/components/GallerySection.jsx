@@ -95,17 +95,18 @@ export function GallerySection() {
             <div>
               <span className="eyebrow">Our Events &amp; Gallery</span>
               <h2 className="section-title">
-                Event <span className="serif-italic">portfolio</span> &amp; visual archive
+                Work on <span className="serif-italic">the floor</span>
               </h2>
               <p
                 style={{
                   color: 'var(--text-light-muted)',
                   marginTop: '0.75rem',
                   maxWidth: '58ch',
+                  lineHeight: 1.7,
                 }}
               >
-                Explore SHETTIYAR GROUP event photography by category. Select any photograph to
-                view it in full-screen lightbox mode.
+                Real frames across gala halls, ceremonial stages, campus arenas, and brand floors—
+                filter by discipline or open any frame full-screen.
               </p>
             </div>
           </div>

@@ -62,22 +62,33 @@ export function HomeHero() {
           </div>
 
           <aside className="hero__meta">
-            <span className="hero__meta-label">Planning · Precision · Execution</span>
-            <p className="hero__meta-text">
-              Structured event management, spatial styling, technical coordination, and brand
-              campaigns tailored to your brief.
-            </p>
-            <div className="gold-rule" />
-            <div
-              style={{
-                fontSize: '0.76rem',
-                color: 'var(--color-gold-champagne)',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-              }}
-            >
-              Event Management &amp; Brand Campaigns
+            <span className="hero__meta-label">2022 – 2026 Track Record</span>
+            <div className="hero__meta-stats">
+              <div>
+                <div className="hero__meta-num">42</div>
+                <div className="hero__meta-caption">Projects Delivered</div>
+              </div>
+              <div>
+                <div className="hero__meta-num">9</div>
+                <div className="hero__meta-caption">Service Practices</div>
+              </div>
             </div>
+            <div className="gold-rule" />
+            <p className="hero__meta-text">
+              Corporate Forums · Weddings · Campus Arenas · Brand Activations · Content &amp;
+              Creator Campaigns
+            </p>
+            <a
+              href="#gallery"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('gallery');
+              }}
+              className="hero__meta-link"
+            >
+              Browse Visual Archive
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
           </aside>
         </motion.div>
       </div>

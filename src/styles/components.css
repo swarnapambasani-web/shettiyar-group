@@ -482,6 +482,51 @@
   gap: 1.5rem;
 }
 
+.about-disciplines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 1rem;
+}
+
+.about-discipline-card {
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: var(--radius-md);
+  background-color: var(--color-black);
+  border: 1px solid var(--border-gold);
+  border-top: 2px solid var(--color-gold);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.about-discipline-card:hover {
+  border-color: var(--color-gold-champagne);
+  transform: translateY(-2px);
+}
+
+.about-discipline-card__num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-gold-champagne);
+  letter-spacing: 0.14em;
+}
+
+.about-discipline-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.about-discipline-card__body {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-light-muted);
+}
+
 .services-interactive {
   display: grid;
   grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.22fr);
@@ -899,6 +944,51 @@
 
 .testimonial-card__slot-desc {
   font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-light-muted);
+}
+
+.testimonials-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  background-color: var(--color-charcoal);
+}
+
+.testimonials-callout__text {
+  color: var(--text-light-muted);
+  line-height: 1.75;
+  max-width: 56ch;
+}
+
+.testimonials-callout__aside {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(201, 161, 59, 0.28);
+  background-color: var(--color-black);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.testimonials-callout__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-champagne);
+}
+
+.testimonials-callout__meta {
+  font-size: 0.9rem;
   line-height: 1.65;
   color: var(--text-light-muted);
 }
@@ -1813,6 +1903,8 @@
   .service-feature,
   .services-interactive,
   .about-cards-grid,
+  .about-disciplines-grid,
+  .testimonials-callout,
   .admin-layout,
   .faq-layout,
   .contact-layout,
