@@ -12,7 +12,7 @@ export const aboutData = {
     heading: 'Architecture for live gatherings and brand moments.',
     paragraphs: [
       'SHETTIYAR GROUP unites spatial design, guest hospitality, stage engineering, and modern digital storytelling under one roof—moving fluidly across corporate forums, milestone celebrations, campus festivals, civic ceremonies, and consumer campaigns.',
-      'Rather than forcing events into pre-set moulds, every mandate starts with the room, the audience energy, and what guests should carry away afterward—led directly by an eight-member specialist team across direction, hospitality, technical AV, and promotions.',
+      'Rather than forcing events into pre-set moulds, every mandate starts with the room, the audience energy, and what guests should carry away afterward—led directly by a seven-member specialist team across direction, hospitality, technical AV, and promotions.',
     ],
     primaryImage: media.heroBanquet,
     secondaryImage: media.candlelitTable,

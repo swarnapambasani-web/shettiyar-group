@@ -16,12 +16,6 @@ export const teamData = {
       description: 'Leads event operations, team coordination and execution.',
     },
     {
-      id: 'lakshmi-p',
-      name: 'Lakshmi P',
-      designation: 'Adviser',
-      description: 'Provides strategic guidance and supports key business decisions.',
-    },
-    {
       id: 'venugopal-bv',
       name: 'Venugopal BV',
       designation: 'Event Planner',
