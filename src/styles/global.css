@@ -154,6 +154,22 @@ p {
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
+  opacity: 0.78;
+  filter: blur(0.6px);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 84% at 50% 50%,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.38) 54%,
+    rgba(0, 0, 0, 0.92) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 84% at 50% 50%,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.38) 54%,
+    rgba(0, 0, 0, 0.92) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 .scroll-flow-svg {
