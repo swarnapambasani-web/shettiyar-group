@@ -1,13 +1,25 @@
+import { motion, useReducedMotion } from 'framer-motion';
+
 export function Gallery({ items, onSelect }) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <div className="gallery-mosaic">
       {items.map((item, idx) => (
-        <button
+        <motion.button
           key={item.id}
           type="button"
           className={`gallery-tile gallery-tile--${item.span || 'span-4'}`}
           onClick={() => onSelect(idx)}
           aria-label={`Open ${item.title} in lightbox`}
+          initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{
+            duration: 0.58,
+            delay: (idx % 6) * 0.06,
+            ease: [0.16, 1, 0.3, 1],
+          }}
         >
           <img
             src={item.thumbnailUrl || item.src}
@@ -20,7 +32,7 @@ export function Gallery({ items, onSelect }) {
             <span className="gallery-tile__cat">{item.category}</span>
             <span className="gallery-tile__title">{item.title}</span>
           </div>
-        </button>
+        </motion.button>
       ))}
     </div>
   );

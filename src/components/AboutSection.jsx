@@ -9,7 +9,7 @@ export function AboutSection() {
     <section className="section section--charcoal" id="about">
       <div className="container">
         <div className="intro-split" style={{ marginBottom: '3.75rem' }}>
-          <Reveal>
+          <Reveal direction="left">
             <div className="intro-split__copy">
               <span className="eyebrow">About Us · {story.eyebrow}</span>
               <h2 className="section-title">{story.heading}</h2>
@@ -21,7 +21,7 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal direction="right" delay={0.1}>
             <div className="intro-collage">
               <div className="media-frame intro-collage__primary">
                 <img
@@ -45,7 +45,7 @@ export function AboutSection() {
 
         <div className="about-disciplines-grid" aria-label="Core studio disciplines">
           {disciplines.map((item, idx) => (
-            <Reveal key={item.num} delay={idx * 0.06}>
+            <Reveal key={item.num} delay={idx * 0.09} direction="scale">
               <article className="about-discipline-card">
                 <span className="about-discipline-card__num">{item.num}</span>
                 <h3 className="about-discipline-card__title">{item.title}</h3>

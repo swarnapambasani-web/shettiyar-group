@@ -1,42 +1,169 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { servicesData } from '../data/services';
 import { scrollToSection, siteConfig } from '../data/siteConfig';
-import { media } from '../data/media';
+
+const heroContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.11,
+      delayChildren: 0.06,
+    },
+  },
+};
+
+const heroFadeUp = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.72,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+};
+
+const heroMetaVariants = {
+  hidden: { opacity: 0, x: 28, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    transition: {
+      duration: 0.8,
+      delay: 0.24,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+};
 
 export function HomeHero() {
+  const prefersReduced = useReducedMotion();
+  const [lineOne, lineTwo] = siteConfig.heroHeadline.includes('. ')
+    ? [
+        `${siteConfig.heroHeadline.split('. ')[0]}.`,
+        siteConfig.heroHeadline.split('. ').slice(1).join('. '),
+      ]
+    : [siteConfig.heroHeadline, ''];
+
   return (
     <section className="hero" id="home" aria-label="Home">
-      <div className="hero__media">
-        <img
-          src={media.heroEvent}
-          alt="Evening open-air courtyard event illuminated by warm festoon lights with guests and floral banquet tables"
-          fetchPriority="high"
+      {/* Pure obsidian & architectural gold animated backdrop (no photograph) */}
+      <div className="hero__stage" aria-hidden="true">
+        <div className="hero__stage-grid" />
+        <motion.div
+          className="hero__stage-aura"
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  opacity: [0.65, 0.95, 0.65],
+                  scale: [0.96, 1.06, 0.96],
+                }
+          }
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
-        <div className="hero__scrim" />
+
+        <motion.svg
+          className="hero__stage-orbits"
+          viewBox="0 0 900 900"
+          fill="none"
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <defs>
+            <linearGradient id="heroOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#e5c77a" stopOpacity="0.48" />
+              <stop offset="50%" stopColor="#c9a13b" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#e5c77a" stopOpacity="0.4" />
+            </linearGradient>
+          </defs>
+
+          <motion.circle
+            cx="450"
+            cy="450"
+            r="360"
+            stroke="url(#heroOrbitGrad)"
+            strokeWidth="1"
+            strokeDasharray="10 14"
+            animate={prefersReduced ? undefined : { rotate: 360 }}
+            transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+            style={{ transformOrigin: '450px 450px' }}
+          />
+          <motion.circle
+            cx="450"
+            cy="450"
+            r="270"
+            stroke="rgba(201, 161, 59, 0.24)"
+            strokeWidth="1"
+            animate={prefersReduced ? undefined : { rotate: -360 }}
+            transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
+            style={{ transformOrigin: '450px 450px' }}
+          />
+          <circle
+            cx="450"
+            cy="450"
+            r="175"
+            stroke="rgba(229, 199, 122, 0.16)"
+            strokeWidth="1"
+            strokeDasharray="4 10"
+          />
+        </motion.svg>
       </div>
 
       <div className="container hero__content">
         <motion.div
           className="hero__grid"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          variants={prefersReduced ? undefined : heroContainerVariants}
+          initial={prefersReduced ? false : 'hidden'}
+          animate="visible"
         >
           <div>
-            <div className="hero__brand-badge">
+            <motion.div
+              className="hero__brand-badge"
+              variants={prefersReduced ? undefined : heroFadeUp}
+            >
               <BrandMark size={30} />
               <span className="hero__brand-name">{siteConfig.brandName}</span>
               <span className="hero__brand-cat">{siteConfig.brandSub}</span>
-            </div>
+            </motion.div>
 
             <h1 className="hero__title">
-              <span className="gold-gradient-text">{siteConfig.heroHeadline}</span>
+              <span className="hero__title-mask">
+                <motion.span
+                  className="hero__title-line gold-gradient-text"
+                  variants={prefersReduced ? undefined : heroFadeUp}
+                >
+                  {lineOne}
+                </motion.span>
+              </span>
+              {lineTwo && (
+                <span className="hero__title-mask">
+                  <motion.span
+                    className="hero__title-line gold-gradient-text"
+                    variants={prefersReduced ? undefined : heroFadeUp}
+                  >
+                    {lineTwo}
+                  </motion.span>
+                </span>
+              )}
             </h1>
-            <p className="hero__subtitle">{siteConfig.subTagline}</p>
 
-            <div className="hero__actions">
+            <motion.p
+              className="hero__subtitle"
+              variants={prefersReduced ? undefined : heroFadeUp}
+            >
+              {siteConfig.subTagline}
+            </motion.p>
+
+            <motion.div
+              className="hero__actions"
+              variants={prefersReduced ? undefined : heroFadeUp}
+            >
               <a
                 href="#services"
                 onClick={(e) => {
@@ -59,10 +186,13 @@ export function HomeHero() {
                 PLAN YOUR EVENT
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-            </div>
+            </motion.div>
           </div>
 
-          <aside className="hero__meta">
+          <motion.aside
+            className="hero__meta"
+            variants={prefersReduced ? undefined : heroMetaVariants}
+          >
             <span className="hero__meta-label">2022 – 2026 Track Record</span>
             <div className="hero__meta-stats">
               <div>
@@ -90,7 +220,7 @@ export function HomeHero() {
               Browse Visual Archive
               <ArrowRight size={14} aria-hidden="true" />
             </a>
-          </aside>
+          </motion.aside>
         </motion.div>
       </div>
     </section>

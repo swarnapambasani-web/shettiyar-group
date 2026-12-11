@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { servicesData } from '../data/services';
 import { scrollToSection } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
 export function ServicesSection({ onSelectService }) {
+  const prefersReduced = useReducedMotion();
   const [activeId, setActiveId] = useState(servicesData[0]?.id || '');
   const activeService = servicesData.find((s) => s.id === activeId) || servicesData[0];
 
@@ -39,7 +41,8 @@ export function ServicesSection({ onSelectService }) {
         </Reveal>
 
         <div className="services-interactive">
-          <div className="services-nav-list" role="tablist" aria-label="Services list">
+          <Reveal direction="left">
+            <div className="services-nav-list" role="tablist" aria-label="Services list">
             {servicesData.map((srv) => {
               const isSelected = srv.id === activeService?.id;
               return (
@@ -111,13 +114,18 @@ export function ServicesSection({ onSelectService }) {
                 </div>
               );
             })}
-          </div>
+            </div>
+          </Reveal>
 
           {activeService && (
-            <article
+            <motion.article
+              key={activeService.id}
               className="service-spotlight service-spotlight--desktop"
               role="tabpanel"
               aria-label={activeService.title}
+              initial={prefersReduced ? false : { opacity: 0, y: 14, scale: 0.988 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="media-frame service-spotlight__media">
                 <img
@@ -163,7 +171,7 @@ export function ServicesSection({ onSelectService }) {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
               </div>
-            </article>
+            </motion.article>
           )}
         </div>
       </div>

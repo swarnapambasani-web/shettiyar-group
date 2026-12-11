@@ -88,41 +88,47 @@ export function JourneyInNumbers({ tone = 'black' }) {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <div className="journey-kpis">
-            <div className="journey-kpi-card">
+        <div className="journey-kpis">
+          <Reveal delay={0.04} direction="scale">
+            <div className="journey-kpi-card" style={{ height: '100%' }}>
               <span className="journey-kpi__label">Total Revenue</span>
               <div className="journey-kpi__value">
                 <AnimatedCounter value={totalRevenueLakhs} prefix="₹" suffix=" L" />
               </div>
               <span className="journey-kpi__note">{periodRange}</span>
             </div>
+          </Reveal>
 
-            <div className="journey-kpi-card">
+          <Reveal delay={0.12} direction="scale">
+            <div className="journey-kpi-card" style={{ height: '100%' }}>
               <span className="journey-kpi__label">Projects Completed</span>
               <div className="journey-kpi__value">
                 <AnimatedCounter value={projectsCompleted} />
               </div>
               <span className="journey-kpi__note">Five-year total</span>
             </div>
+          </Reveal>
 
-            <div className="journey-kpi-card">
+          <Reveal delay={0.2} direction="scale">
+            <div className="journey-kpi-card" style={{ height: '100%' }}>
               <span className="journey-kpi__label">Period</span>
               <div className="journey-kpi__value">
                 <AnimatedCounter value={periodYears} suffix=" Years" />
               </div>
               <span className="journey-kpi__note">{periodRange}</span>
             </div>
+          </Reveal>
 
-            <div className="journey-kpi-card">
+          <Reveal delay={0.28} direction="scale">
+            <div className="journey-kpi-card" style={{ height: '100%' }}>
               <span className="journey-kpi__label">Revenue Growth</span>
               <div className="journey-kpi__value">
                 <AnimatedCounter value={revenueGrowthPct} suffix="%" decimals={1} />
               </div>
-              <span className="journey-kpi__note">Five-year performance</span>
+              <span className="journey-kpi__note">Five-year trajectory</span>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         <Reveal delay={0.12}>
           <p

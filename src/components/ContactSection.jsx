@@ -42,7 +42,8 @@ export function ContactSection({ preselectedEventType = '' }) {
         </Reveal>
 
         <div className="contact-layout" id="quote-form">
-          <aside className="contact-card">
+          <Reveal direction="left">
+            <aside className="contact-card">
             <span className="eyebrow">Briefing Desk</span>
             <h3
               className="section-title"
@@ -182,8 +183,11 @@ export function ContactSection({ preselectedEventType = '' }) {
               </div>
             )}
           </aside>
+          </Reveal>
 
-          <ContactForm preselectedEventType={preselectedEventType} />
+          <Reveal direction="right" delay={0.08}>
+            <ContactForm preselectedEventType={preselectedEventType} />
+          </Reveal>
         </div>
       </div>
     </section>

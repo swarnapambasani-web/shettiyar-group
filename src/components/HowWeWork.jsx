@@ -22,7 +22,7 @@ export function HowWeWork({ tone = 'charcoal' }) {
 
         <div className="process-timeline">
           {howWeWorkStages.map((item, idx) => (
-            <Reveal key={item.num} delay={idx * 0.08}>
+            <Reveal key={item.num} delay={idx * 0.1} direction="scale">
               <article className="process-stage">
                 <div className="process-stage__top">
                   <span className="process-stage__num">{item.num}</span>

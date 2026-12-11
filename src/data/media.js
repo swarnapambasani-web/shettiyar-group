@@ -1,5 +1,4 @@
 import heroBanquet from '../assets/photos/hero-banquet.jpg';
-import heroEvent from '../assets/photos/hero-event.jpg';
 import weddingArch from '../assets/photos/wedding-arch.jpg';
 import candlelitTable from '../assets/photos/candlelit-table.jpg';
 import eveningReception from '../assets/photos/evening-reception.jpg';
@@ -15,7 +14,6 @@ import birthdayDinner from '../assets/photos/birthday-dinner.jpg';
 
 export const media = {
   heroBanquet,
-  heroEvent,
   weddingArch,
   candlelitTable,
   eveningReception,
