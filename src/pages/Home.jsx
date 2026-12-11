@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
+import { ScrollFlowLines } from '../components/ScrollFlowLines';
 import { HomeHero } from '../components/Hero';
 import { AboutSection } from '../components/AboutSection';
 import { ServicesSection } from '../components/ServicesSection';
@@ -53,7 +54,8 @@ export function Home() {
   }, []);
 
   return (
-    <div style={{ minHeight: '100svh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100svh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      <ScrollFlowLines />
       <Navbar activeSection={activeSection} />
 
       <main style={{ flex: 1 }}>

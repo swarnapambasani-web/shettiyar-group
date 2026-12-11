@@ -144,6 +144,22 @@ p {
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  position: relative;
+  z-index: 2;
+}
+
+.scroll-flow-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.scroll-flow-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .container--narrow {
