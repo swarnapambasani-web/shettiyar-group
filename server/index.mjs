@@ -32,6 +32,7 @@ const ALLOWED_MIME_EXT = {
 const VALID_CATEGORIES = new Set([
   'Corporate Events',
   'Weddings & Celebrations',
+  'Cultural & Festive Events',
   'College Events',
   'Brand Activations',
   'Promotional Events',

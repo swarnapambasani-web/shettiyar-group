@@ -8,6 +8,7 @@ const baseCategories = [
   'All',
   'Corporate Events',
   'Weddings & Celebrations',
+  'Cultural & Festive Events',
   'College Events',
   'Brand Activations',
   'Promotional Events',

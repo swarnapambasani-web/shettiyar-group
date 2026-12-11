@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { servicesData } from '../data/services';
 import { scrollToSection, siteConfig } from '../data/siteConfig';
 import { media } from '../data/media';
 
@@ -9,8 +10,8 @@ export function HomeHero() {
     <section className="hero" id="home" aria-label="Home">
       <div className="hero__media">
         <img
-          src={media.heroBanquet}
-          alt="Event ballroom illuminated by chandeliers and warm golden stage lighting"
+          src={media.heroEvent}
+          alt="Evening open-air courtyard event illuminated by warm festoon lights with guests and floral banquet tables"
           fetchPriority="high"
         />
         <div className="hero__scrim" />
@@ -69,13 +70,13 @@ export function HomeHero() {
                 <div className="hero__meta-caption">Projects Delivered</div>
               </div>
               <div>
-                <div className="hero__meta-num">9</div>
-                <div className="hero__meta-caption">Service Practices</div>
+                <div className="hero__meta-num">{servicesData.length}</div>
+                <div className="hero__meta-caption">Event Practices</div>
               </div>
             </div>
             <div className="gold-rule" />
             <p className="hero__meta-text">
-              Corporate Forums · Weddings · Campus Arenas · Brand Activations · Content &amp;
+              Corporate · Weddings &amp; Birthdays · Cultural Festivals · Live Galas · Brand &amp;
               Creator Campaigns
             </p>
             <a

@@ -21,7 +21,7 @@ export function ServicesSection({ onSelectService }) {
             <div>
               <span className="eyebrow">Capabilities</span>
               <h2 className="section-title">
-                Nine focused <span className="serif-italic">event &amp; campaign</span> practices
+                Dedicated <span className="serif-italic">event &amp; campaign</span> practices
               </h2>
               <p
                 style={{

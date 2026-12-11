@@ -62,8 +62,8 @@ export const gallerySamples = [
   {
     id: 'sample-6',
     title: 'Heritage Courtyard Celebration Mandap',
-    category: 'Weddings & Celebrations',
-    caption: 'Sample visual — Courtyard ceremony dressed in crimson roses and antique gold accents.',
+    category: 'Cultural & Festive Events',
+    caption: 'Sample visual — Courtyard festive mandap dressed in crimson roses and antique gold accents.',
     src: culturalMandap,
     thumbnailUrl: culturalMandap,
     span: 'span-4',
