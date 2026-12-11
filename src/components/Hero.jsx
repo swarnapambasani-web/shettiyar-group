@@ -46,6 +46,15 @@ const marqueeItems = [
   'Creator Campaigns',
 ];
 
+const ambientParticles = Array.from({ length: 18 }, (_, i) => ({
+  id: i,
+  left: `${5 + ((i * 37) % 90)}%`,
+  top: `${14 + ((i * 29) % 74)}%`,
+  size: i % 3 === 0 ? 4 : 2.5,
+  duration: `${8 + (i % 5) * 2.5}s`,
+  delay: `${-(i * 1.4)}s`,
+}));
+
 export function HomeHero() {
   const prefersReduced = useReducedMotion();
   const rawMouseX = useMotionValue(640);
@@ -71,6 +80,7 @@ export function HomeHero() {
     >
       {/* Architectural theatrical spotlight stage (zero background picture) */}
       <div className="hero__stage" aria-hidden="true">
+        <div className="hero__stage-dome" />
         <div className="hero__stage-horizon" />
 
         {!prefersReduced && (
@@ -85,7 +95,7 @@ export function HomeHero() {
           animate={
             prefersReduced
               ? undefined
-              : { opacity: [0.35, 0.65, 0.35], rotate: [-19, -15, -19] }
+              : { opacity: [0.55, 0.9, 0.55], rotate: [-19, -15, -19] }
           }
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
         />
@@ -94,7 +104,7 @@ export function HomeHero() {
           animate={
             prefersReduced
               ? undefined
-              : { opacity: [0.22, 0.48, 0.22], scaleX: [0.94, 1.06, 0.94] }
+              : { opacity: [0.45, 0.78, 0.45], scaleX: [0.94, 1.06, 0.94] }
           }
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         />
@@ -103,10 +113,29 @@ export function HomeHero() {
           animate={
             prefersReduced
               ? undefined
-              : { opacity: [0.32, 0.6, 0.32], rotate: [19, 15, 19] }
+              : { opacity: [0.5, 0.85, 0.5], rotate: [19, 15, 19] }
           }
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
         />
+
+        {!prefersReduced && (
+          <div className="hero__particles">
+            {ambientParticles.map((pt) => (
+              <span
+                key={pt.id}
+                className="hero__particle"
+                style={{
+                  left: pt.left,
+                  top: pt.top,
+                  width: `${pt.size}px`,
+                  height: `${pt.size}px`,
+                  animationDuration: pt.duration,
+                  animationDelay: pt.delay,
+                }}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="container hero__content hero__center">
