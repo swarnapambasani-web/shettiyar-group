@@ -148,6 +148,24 @@ p {
   z-index: 2;
 }
 
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-gold-deep) 0%,
+    var(--color-gold) 45%,
+    var(--color-gold-champagne) 100%
+  );
+  transform-origin: left center;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(229, 199, 122, 0.45);
+}
+
 .scroll-flow-backdrop {
   position: fixed;
   inset: 0;
@@ -207,6 +225,70 @@ p {
 .section--white {
   background-color: var(--color-white);
   color: var(--text-dark);
+}
+
+.section--ambient-silk {
+  overflow: hidden;
+}
+
+.section--ambient-silk::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/photos/gold-silk-backdrop.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.085;
+  filter: blur(2px) saturate(0.95);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse 95% 85% at 50% 50%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.35) 65%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 95% 85% at 50% 50%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.35) 65%,
+    transparent 100%
+  );
+}
+
+.section--charcoal.section--ambient-silk::before {
+  opacity: 0.065;
+}
+
+.inline-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-champagne);
+  transition: color 0.25s ease, gap 0.25s ease, transform 0.25s ease;
+}
+
+.inline-link-btn:hover {
+  color: var(--color-white);
+  gap: 0.65rem;
+}
+
+.section--ivory .inline-link-btn {
+  color: var(--color-gold-deep);
+}
+
+.section--ivory .inline-link-btn:hover {
+  color: var(--color-black);
 }
 
 /* Gold Typography & Ornamental Utilities */

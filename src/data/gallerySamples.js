@@ -88,7 +88,7 @@ export const gallerySamples = [
   },
   {
     id: 'sample-9',
-    title: 'Executive Gold Banquet Service',
+    title: 'Corporate Gold Banquet Service',
     category: 'Corporate Events',
     caption: 'Sample visual — Formal corporate gala tables with gold chairs and printed menus.',
     src: corporateBanquet,
@@ -133,7 +133,7 @@ export const gallerySamples = [
   },
   {
     id: 'sample-14',
-    title: 'Golden Bokeh Executive Toast',
+    title: 'Golden Bokeh Corporate Toast',
     category: 'Corporate Events',
     caption: 'Sample visual — Celebratory toast set against warm evening stage lighting.',
     src: champagneToast,

@@ -4,7 +4,11 @@ import { ContactForm } from './ContactForm';
 import { InstagramIcon, LinkedinIcon, YoutubeIcon } from './SocialIcons';
 import { Reveal } from './Reveal';
 
-export function ContactSection({ preselectedEventType = '' }) {
+export function ContactSection({
+  preselectedEventType = '',
+  preselectedNote = '',
+  prefillVersion = 0,
+}) {
   const {
     email,
     phoneDisplay,
@@ -28,7 +32,7 @@ export function ContactSection({ preselectedEventType = '' }) {
     : null;
 
   return (
-    <section className="section section--black" id="contact">
+    <section className="section section--black section--ambient-silk" id="contact">
       <div className="container">
         <Reveal>
           <div style={{ maxWidth: '680px', marginBottom: '2.75rem' }}>
@@ -186,7 +190,11 @@ export function ContactSection({ preselectedEventType = '' }) {
           </Reveal>
 
           <Reveal direction="right" delay={0.08}>
-            <ContactForm preselectedEventType={preselectedEventType} />
+            <ContactForm
+              preselectedEventType={preselectedEventType}
+              preselectedNote={preselectedNote}
+              prefillVersion={prefillVersion}
+            />
           </Reveal>
         </div>
       </div>

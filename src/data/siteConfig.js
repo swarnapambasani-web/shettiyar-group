@@ -41,6 +41,7 @@ export const siteConfig = {
     { label: 'Home', id: 'home' },
     { label: 'About Us', id: 'about' },
     { label: 'Services', id: 'services' },
+    { label: 'Promotional Events', id: 'promotional-events' },
     { label: 'Our Journey', id: 'our-journey' },
     { label: 'How We Work', id: 'how-we-work' },
     { label: 'Testimonials', id: 'testimonials' },

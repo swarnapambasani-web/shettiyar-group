@@ -29,23 +29,29 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.03);
-  filter: contrast(1.06) brightness(0.76);
+  transform: scale(1.04);
+  filter: contrast(1.08) brightness(0.72) saturate(1.06);
 }
 
 .hero__scrim {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-      circle at 20% 30%,
-      rgba(201, 161, 59, 0.12) 0%,
-      transparent 48%
+      circle at 22% 34%,
+      rgba(201, 161, 59, 0.14) 0%,
+      transparent 52%
+    ),
+    linear-gradient(
+      to right,
+      rgba(8, 8, 8, 0.82) 0%,
+      rgba(8, 8, 8, 0.52) 56%,
+      rgba(8, 8, 8, 0.34) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(8, 8, 8, 0.78) 0%,
-      rgba(8, 8, 8, 0.42) 38%,
-      rgba(8, 8, 8, 0.85) 82%,
+      rgba(8, 8, 8, 0.64) 0%,
+      rgba(8, 8, 8, 0.28) 42%,
+      rgba(8, 8, 8, 0.86) 86%,
       #080808 100%
     );
 }
@@ -200,40 +206,100 @@
 
 /* Signature Event Verticals Strip inside Hero */
 .hero__pillars {
-  margin-top: clamp(2.25rem, 4.5vh, 3.5rem);
-  padding-top: 1.5rem;
+  margin-top: clamp(2.25rem, 4.5vh, 3.25rem);
+  padding-top: 1.4rem;
   border-top: 1px solid var(--border-gold);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
 .hero__pillar-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.7rem;
-  padding: 0.75rem 0.85rem;
+  padding: 0.85rem 0.95rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(201, 161, 59, 0.16);
-  background: rgba(8, 8, 8, 0.58);
+  border: 1px solid rgba(201, 161, 59, 0.22);
+  background: rgba(8, 8, 8, 0.66);
+  backdrop-filter: blur(6px);
   color: var(--color-ivory);
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1.3;
+  text-align: left;
   transition: border-color var(--transition-base),
     background-color var(--transition-base),
-    transform var(--transition-base);
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .hero__pillar-item:hover {
   border-color: var(--color-gold-champagne);
-  background: rgba(23, 23, 23, 0.92);
-  transform: translateY(-2px);
+  background: rgba(20, 20, 20, 0.9);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
 }
 
 .hero__pillar-icon {
   color: var(--color-gold-champagne);
   flex-shrink: 0;
+  margin-top: 0.18rem;
+}
+
+.hero__pillar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.hero__pillar-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-gold-champagne);
+}
+
+.hero__pillar-sub {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: var(--text-light-muted);
+}
+
+.hero__pillar-arrow {
+  color: var(--color-gold-champagne);
+  opacity: 0.65;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.hero__pillar-item:hover .hero__pillar-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.hero__scroll-cue {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.hero__scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(229, 199, 122, 0.78);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.hero__scroll-link:hover {
+  color: var(--color-gold-champagne);
+  transform: translateY(2px);
 }
 
 /* Company Introduction Split */
@@ -670,7 +736,8 @@
 }
 
 @media (max-width: 1100px) {
-  .services-bands {
+  .services-bands,
+  .hero__pillars {
     grid-template-columns: repeat(2, 1fr);
   }
 

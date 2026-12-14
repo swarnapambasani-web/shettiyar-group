@@ -11,6 +11,7 @@ import floralCandles from '../assets/photos/floral-candles.jpg';
 import whiteFloralHall from '../assets/photos/white-floral-hall.jpg';
 import culturalMandap from '../assets/photos/cultural-mandap.jpg';
 import birthdayDinner from '../assets/photos/birthday-dinner.jpg';
+import goldSilkBackdrop from '../assets/photos/gold-silk-backdrop.png';
 
 export const media = {
   heroBanquet,
@@ -26,4 +27,5 @@ export const media = {
   whiteFloralHall,
   culturalMandap,
   birthdayDinner,
+  goldSilkBackdrop,
 };

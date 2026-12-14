@@ -13,7 +13,7 @@ export const faqData = [
   },
   {
     q: 'Do you customise event proposals based on our budget and guest count?',
-    a: 'Yes. Rather than fixed packages, we prepare tailored quotations calibrated to your event or campaign category, location, scale, technical requirements, and budget range.',
+    a: 'Yes. We prepare tailored quotations calibrated to your event or campaign category, location, scale, technical requirements, and budget range.',
   },
   {
     q: 'How can we request a quotation from SHETTIYAR GROUP?',

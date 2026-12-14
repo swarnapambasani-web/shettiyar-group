@@ -1,7 +1,14 @@
 import { useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Copy, Info, Send } from 'lucide-react';
-import { servicesData } from '../data/services';
+import { serviceClassifications, servicesData } from '../data/services';
 import { siteConfig } from '../data/siteConfig';
+
+const classifiedEventGroups = serviceClassifications.map((cls) => ({
+  label: `${cls.number} · ${cls.title}`,
+  options: servicesData
+    .filter((s) => s.classificationId === cls.id)
+    .map((s) => s.title),
+}));
 
 const eventTypeOptions = [
   ...servicesData.map((s) => s.title),
@@ -43,13 +50,21 @@ const initialForm = {
 function resolveEventTypeOption(value) {
   const clean = (value || '').trim();
   if (!clean) return '';
-  return (
-    eventTypeOptions.find(
-      (opt) =>
-        opt.toLowerCase() === clean.toLowerCase() ||
-        opt.toLowerCase().includes(clean.toLowerCase())
-    ) || ''
+  const lower = clean.toLowerCase();
+
+  const exact = eventTypeOptions.find((opt) => opt.toLowerCase() === lower);
+  if (exact) return exact;
+
+  const partial = eventTypeOptions.find((opt) => opt.toLowerCase().includes(lower));
+  if (partial) return partial;
+
+  const byServiceMeta = servicesData.find(
+    (s) =>
+      s.category.toLowerCase() === lower ||
+      s.galleryCategory.toLowerCase() === lower ||
+      s.classificationTitle.toLowerCase() === lower
   );
+  return byServiceMeta ? byServiceMeta.title : '';
 }
 
 function getTodayIsoDate() {
@@ -76,11 +91,18 @@ function formatQuoteSummaryText(data) {
   ].join('\n');
 }
 
-export function ContactForm({ preselectedEventType = '' }) {
-  const [prevPreselected, setPrevPreselected] = useState(preselectedEventType);
+export function ContactForm({
+  preselectedEventType = '',
+  preselectedNote = '',
+  prefillVersion = 0,
+}) {
+  const [prevPrefillSig, setPrevPrefillSig] = useState(
+    `${prefillVersion}:${preselectedEventType}:${preselectedNote}`
+  );
   const [form, setForm] = useState(() => ({
     ...initialForm,
     eventType: resolveEventTypeOption(preselectedEventType),
+    requirements: preselectedNote || '',
   }));
   const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState({
@@ -92,13 +114,15 @@ export function ContactForm({ preselectedEventType = '' }) {
   const formRef = useRef(null);
   const todayIso = getTodayIsoDate();
 
-  if (preselectedEventType !== prevPreselected) {
-    setPrevPreselected(preselectedEventType);
+  const nextPrefillSig = `${prefillVersion}:${preselectedEventType}:${preselectedNote}`;
+  if (nextPrefillSig !== prevPrefillSig) {
+    setPrevPrefillSig(nextPrefillSig);
     const matched = resolveEventTypeOption(preselectedEventType);
-    if (matched) {
+    if (matched || preselectedNote) {
       setForm((prev) => ({
         ...prev,
-        eventType: matched,
+        eventType: matched || prev.eventType,
+        requirements: preselectedNote || prev.requirements,
       }));
       setSubmitState({ status: 'idle', data: null, errorMessage: '' });
     }
@@ -433,12 +457,17 @@ export function ContactForm({ preselectedEventType = '' }) {
             aria-invalid={Boolean(errors.eventType)}
             aria-describedby={errors.eventType ? 'eventType-error' : undefined}
           >
-            <option value="">Select event category</option>
-            {eventTypeOptions.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
+            <option value="">Select classified event type</option>
+            {classifiedEventGroups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.options.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </optgroup>
             ))}
+            <option value="Other / Custom Event Enquiry">Other / Custom Event Enquiry</option>
           </select>
           {errors.eventType && (
             <span id="eventType-error" className="form-error">

@@ -12,12 +12,12 @@ export function Gallery({ items, onSelect }) {
           className={`gallery-tile gallery-tile--${item.span || 'span-4'}`}
           onClick={() => onSelect(idx)}
           aria-label={`Open ${item.title} in lightbox`}
-          initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.97 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.975 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.08 }}
+          viewport={{ once: true, amount: 0.06 }}
           transition={{
-            duration: 0.58,
-            delay: (idx % 6) * 0.06,
+            duration: 0.52,
+            delay: (idx % 6) * 0.045,
             ease: [0.16, 1, 0.3, 1],
           }}
         >

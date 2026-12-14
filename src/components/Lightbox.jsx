@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
-export function Lightbox({ items, activeIndex, onClose, onNavigate }) {
+export function Lightbox({ items, activeIndex, onClose, onNavigate, onEnquireItem }) {
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
   const activeItem = isOpen ? items[activeIndex] : null;
   const touchStartX = useRef(null);
@@ -55,7 +55,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -65,14 +65,26 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }) {
               {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')} ·{' '}
               {activeItem.category}
             </span>
-            <button
-              type="button"
-              className="lightbox__icon-btn"
-              aria-label="Close lightbox"
-              onClick={onClose}
-            >
-              <X size={20} />
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              {onEnquireItem && (
+                <button
+                  type="button"
+                  className="btn btn--gold btn--sm"
+                  onClick={() => onEnquireItem(activeItem)}
+                >
+                  Plan a Similar Event
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </button>
+              )}
+              <button
+                type="button"
+                className="lightbox__icon-btn"
+                aria-label="Close lightbox"
+                onClick={onClose}
+              >
+                <X size={20} />
+              </button>
+            </div>
           </div>
 
           <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
@@ -85,15 +97,18 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }) {
               <ChevronLeft size={22} />
             </button>
 
-            <motion.img
-              key={activeItem.id}
-              src={activeItem.src || activeItem.imageUrl}
-              alt={activeItem.title}
-              className="lightbox__img"
-              initial={{ opacity: 0.4, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25 }}
-            />
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeItem.id}
+                src={activeItem.src || activeItem.imageUrl}
+                alt={activeItem.title}
+                className="lightbox__img"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </AnimatePresence>
 
             <button
               type="button"

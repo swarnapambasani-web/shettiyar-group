@@ -6,6 +6,7 @@ import { ScrollFlowLines } from '../components/ScrollFlowLines';
 import { HomeHero } from '../components/Hero';
 import { AboutSection } from '../components/AboutSection';
 import { ServicesSection } from '../components/ServicesSection';
+import { PromotionalEventsSection } from '../components/PromotionalEventsSection';
 import { JourneyInNumbers } from '../components/JourneyInNumbers';
 import { HowWeWork } from '../components/HowWeWork';
 import { Testimonial } from '../components/Testimonial';
@@ -16,7 +17,26 @@ import '../styles/home.css';
 
 export function Home() {
   const [activeSection, setActiveSection] = useState('home');
-  const [selectedServiceForQuote, setSelectedServiceForQuote] = useState('');
+  const [selectedClassification, setSelectedClassification] = useState('all');
+  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState('All');
+  const [quotePrefill, setQuotePrefill] = useState({
+    eventType: '',
+    note: '',
+    version: 0,
+  });
+
+  const handleSelectServiceForQuote = (eventType, subFormatOrNote = '') => {
+    const note = subFormatOrNote
+      ? subFormatOrNote.startsWith('Requesting') || subFormatOrNote.startsWith('Inspired')
+        ? subFormatOrNote
+        : `Interested in: ${subFormatOrNote}`
+      : '';
+    setQuotePrefill((prev) => ({
+      eventType: eventType || '',
+      note,
+      version: prev.version + 1,
+    }));
+  };
 
   useEffect(() => {
     const sectionIds = siteConfig.navLinks.map((item) => item.id);
@@ -60,28 +80,48 @@ export function Home() {
 
       <main style={{ flex: 1 }}>
         {/* 1. Home */}
-        <HomeHero />
+        <HomeHero onSelectClassification={setSelectedClassification} />
 
         {/* 2. About Us */}
-        <AboutSection />
+        <AboutSection onSelectClassification={setSelectedClassification} />
 
-        {/* 3. Services */}
-        <ServicesSection onSelectService={setSelectedServiceForQuote} />
+        {/* 3. Classified Services */}
+        <ServicesSection
+          activeClassification={selectedClassification}
+          onClassificationChange={setSelectedClassification}
+          onSelectService={handleSelectServiceForQuote}
+          onViewGalleryCategory={setSelectedGalleryCategory}
+        />
 
-        {/* 4. Our Journey in Numbers */}
-        <JourneyInNumbers tone="charcoal" />
+        {/* 4. Promotional Events */}
+        <PromotionalEventsSection
+          tone="charcoal"
+          onSelectService={handleSelectServiceForQuote}
+          onViewGalleryCategory={setSelectedGalleryCategory}
+        />
 
-        {/* 5. How We Work */}
+        {/* 5. Our Journey in Numbers */}
+        <JourneyInNumbers tone="black" />
+
+        {/* 6. How We Work */}
         <HowWeWork tone="ivory" />
 
-        {/* 6. Testimonials */}
-        <Testimonial />
+        {/* 7. Testimonials */}
+        <Testimonial onSelectService={handleSelectServiceForQuote} />
 
-        {/* 7. Our Events & Gallery */}
-        <GallerySection />
+        {/* 8. Our Events & Gallery */}
+        <GallerySection
+          selectedCategory={selectedGalleryCategory}
+          onCategoryChange={setSelectedGalleryCategory}
+          onEnquireCategory={handleSelectServiceForQuote}
+        />
 
-        {/* 8. Contact Us */}
-        <ContactSection preselectedEventType={selectedServiceForQuote} />
+        {/* 9. Contact Us */}
+        <ContactSection
+          preselectedEventType={quotePrefill.eventType}
+          preselectedNote={quotePrefill.note}
+          prefillVersion={quotePrefill.version}
+        />
       </main>
 
       <Footer />

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { journeyData } from '../data/journey';
+import { scrollToSection } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
 /**
@@ -74,7 +76,7 @@ export function JourneyInNumbers({ tone = 'black' }) {
   const sectionClass = tone === 'charcoal' ? 'section--charcoal' : 'section--black';
 
   return (
-    <section className={`section ${sectionClass}`} id="our-journey">
+    <section className={`section ${sectionClass} section--ambient-silk`} id="our-journey">
       <div className="container">
         <Reveal>
           <div className="journey-header">
@@ -84,6 +86,24 @@ export function JourneyInNumbers({ tone = 'black' }) {
               <p className="journey-subtitle">
                 {eyebrow} · {subtitle}
               </p>
+            </div>
+            <div className="journey-header__actions">
+              <button
+                type="button"
+                className="btn btn--outline-gold btn--sm"
+                onClick={() => scrollToSection('how-we-work')}
+              >
+                See How We Deliver
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="btn btn--gold btn--sm"
+                onClick={() => scrollToSection('gallery')}
+              >
+                View Delivered Floors
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
             </div>
           </div>
         </Reveal>
@@ -105,7 +125,7 @@ export function JourneyInNumbers({ tone = 'black' }) {
               <div className="journey-kpi__value">
                 <AnimatedCounter value={projectsCompleted} />
               </div>
-              <span className="journey-kpi__note">Five-year total</span>
+              <span className="journey-kpi__note">Five-year total across all practices</span>
             </div>
           </Reveal>
 
@@ -131,15 +151,24 @@ export function JourneyInNumbers({ tone = 'black' }) {
         </div>
 
         <Reveal delay={0.12}>
-          <p
-            style={{
-              fontSize: '0.88rem',
-              color: 'var(--text-light-muted)',
-              paddingTop: '0.5rem',
-            }}
-          >
-            {footnote}
-          </p>
+          <div className="journey-bridge-bar">
+            <p
+              style={{
+                fontSize: '0.88rem',
+                color: 'var(--text-light-muted)',
+              }}
+            >
+              {footnote}
+            </p>
+            <button
+              type="button"
+              className="inline-link-btn"
+              onClick={() => scrollToSection('quote-form')}
+            >
+              <span>Make your event our next milestone</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </button>
+          </div>
         </Reveal>
       </div>
     </section>
