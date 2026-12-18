@@ -10,29 +10,38 @@ export const aboutData = {
   story: {
     eyebrow: 'Who We Are',
     heading: 'Architecture for live gatherings and brand moments.',
-    paragraphs: [
-      'SHETTIYAR GROUP unites spatial design, guest hospitality, stage engineering, and modern digital storytelling under one roof—moving fluidly across corporate forums, milestone celebrations, campus festivals, civic ceremonies, and consumer campaigns.',
-      'Rather than forcing events into pre-set moulds, every mandate starts with the room, the audience energy, and what guests should carry away afterward—led directly by a seven-member specialist team across direction, hospitality, technical AV, and promotions.',
+    lead:
+      'SHETTIYAR GROUP brings spatial design, hospitality flow, technical AV, and modern brand storytelling under one specialist studio—built around the room, the audience, and the moment.',
+    highlights: [
+      { value: '5 Years', label: '2022–2026 Track Record' },
+      { value: '42', label: 'Projects Delivered' },
+      { value: '7', label: 'Specialist Leads' },
+      { value: '5', label: 'Core Practices' },
     ],
-    primaryImage: media.heroBanquet,
-    secondaryImage: media.candlelitTable,
+    primaryImage: media.gardenBanquet,
+    primaryAlt: 'Outdoor garden banquet styled with an illuminated candle-wall backdrop',
+    secondaryImage: media.crewBriefing,
+    secondaryAlt: 'SHETTIYAR GROUP coordinator directing on-site production setup',
+    featureStripImage: media.corporateSummit,
+    featureStripAlt: 'Formal corporate summit ballroom staged by SHETTIYAR GROUP',
+    featureStripCaption: 'On-Ground Direction · Corporate, Ceremonial & Brand Floors',
   },
 
   disciplines: [
     {
       num: '01',
       title: 'Spatial & Scenic Direction',
-      body: 'Stage geometry, floral proportion, ambient light layering, and physical brand installations shaped to the natural scale of each venue.',
+      body: 'Stage geometry, floral proportion, and ambient lighting tailored to each venue.',
     },
     {
       num: '02',
       title: 'Show-Calling & Hospitality Flow',
-      body: 'Quiet backstage control across acoustics, dais protocol, accreditation, and guest pacing so the programme runs effortlessly from doors open.',
+      body: 'Quiet backstage control across acoustics, dais protocol, and guest pacing.',
     },
     {
       num: '03',
       title: 'Brand, Content & Creator Reach',
-      body: 'Connecting the live floor with digital momentum through curated photography, editorial recap media, and regional creator collaborations.',
+      body: 'Connecting live floors with editorial recap media and regional creators.',
     },
   ],
 };

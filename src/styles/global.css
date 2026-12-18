@@ -3,10 +3,10 @@
    ========================================================================== */
 
 :root {
-  /* Official Black & Gold Luxury Palette */
-  --color-black: #080808;
-  --color-charcoal: #171717;
-  --color-charcoal-elevated: #1f1f1f;
+  /* Official Black & Gold Luxury Palette — Warm Obsidian Harmony */
+  --color-black: #0a0908;
+  --color-charcoal: #141210;
+  --color-charcoal-elevated: #1c1915;
   --color-gold: #c9a13b;
   --color-gold-champagne: #e5c77a;
   --color-gold-deep: #9b7822;
@@ -28,9 +28,9 @@
   --border-dark: rgba(8, 8, 8, 0.14);
 
   /* Typography */
-  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Radii */
   --radius-sm: 6px;
@@ -118,8 +118,8 @@ h5,
 h6 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.06;
+  font-weight: 500;
+  line-height: 1.1;
   letter-spacing: -0.015em;
 }
 
@@ -208,18 +208,32 @@ p {
 }
 
 .section--black {
-  background-color: var(--color-black);
+  background: radial-gradient(
+      ellipse 72% 48% at 82% 18%,
+      rgba(201, 161, 59, 0.085) 0%,
+      rgba(201, 161, 59, 0.02) 48%,
+      transparent 78%
+    ),
+    linear-gradient(180deg, #0d0c0a 0%, var(--color-black) 26%, var(--color-black) 78%, #100e0c 100%);
   color: var(--text-ivory);
 }
 
 .section--charcoal {
-  background-color: var(--color-charcoal);
+  background: radial-gradient(
+      ellipse 68% 50% at 18% 22%,
+      rgba(214, 176, 92, 0.075) 0%,
+      rgba(201, 161, 59, 0.02) 50%,
+      transparent 80%
+    ),
+    linear-gradient(180deg, #100e0c 0%, var(--color-charcoal) 22%, var(--color-charcoal) 80%, #0d0c0a 100%);
   color: var(--text-ivory);
 }
 
 .section--ivory {
-  background-color: var(--color-ivory);
+  background: linear-gradient(180deg, #f7f2e9 0%, var(--color-ivory) 50%, #f1eadc 100%);
   color: var(--text-dark);
+  border-top: 1px solid rgba(201, 161, 59, 0.28);
+  border-bottom: 1px solid rgba(201, 161, 59, 0.28);
 }
 
 .section--white {
@@ -234,30 +248,42 @@ p {
 .section--ambient-silk::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background-image: url('../assets/photos/gold-silk-backdrop.png');
+  inset: -6%;
+  background-image: url('../assets/photos/hero-bokeh.jpg');
   background-size: cover;
   background-position: center;
-  opacity: 0.085;
-  filter: blur(2px) saturate(0.95);
+  opacity: 0.1;
+  filter: blur(18px) saturate(1.05);
   pointer-events: none;
   z-index: 0;
   -webkit-mask-image: radial-gradient(
-    ellipse 95% 85% at 50% 50%,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.35) 65%,
+    ellipse 88% 76% at 65% 42%,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.35) 58%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    ellipse 95% 85% at 50% 50%,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.35) 65%,
+    ellipse 88% 76% at 65% 42%,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.35) 58%,
     transparent 100%
   );
 }
 
 .section--charcoal.section--ambient-silk::before {
-  opacity: 0.065;
+  opacity: 0.085;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 74% at 28% 48%,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.3) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 74% at 28% 48%,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.3) 58%,
+    transparent 100%
+  );
 }
 
 .inline-link-btn {

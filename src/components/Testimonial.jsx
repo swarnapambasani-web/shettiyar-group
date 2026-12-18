@@ -8,7 +8,8 @@ import { serviceClassifications } from '../data/services';
 import { scrollToSection } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
-export function Testimonial({ onSelectService }) {
+export function Testimonial({ tone = 'black', onSelectService }) {
+  const sectionClass = tone === 'charcoal' ? 'section--charcoal' : 'section--black';
   const showVerified = hasVerifiedTestimonials && testimonialsData.length > 0;
 
   const handleReferenceRequest = (serviceHint = '') => {
@@ -19,7 +20,7 @@ export function Testimonial({ onSelectService }) {
   };
 
   return (
-    <section className="section section--black section--ambient-silk" id="testimonials">
+    <section className={`section ${sectionClass} section--ambient-silk`} id="testimonials">
       <div className="container">
         {showVerified ? (
           <>

@@ -3,55 +3,91 @@ import { media } from './media';
 /**
  * Classified Service Architecture — SHETTIYAR GROUP
  *
- * Groups every event and campaign offering under 4 overarching classifications
- * so visitors can explore by category, drill into specific celebrations/formats,
- * and jump directly to matching Gallery frames or Quotation briefs.
+ * Organises all 15 confirmed offerings into 5 clear main categories
+ * so visitors can switch categories cleanly and inspect sub-services
+ * without overwhelming card walls.
  *
  * MICE & Business Events remains gated by `confirmed: false` until confirmed.
  */
 export const serviceClassifications = [
   {
-    id: 'private-milestones',
+    id: 'corporate-institutional',
     number: '01',
-    title: 'Private & Milestone Celebrations',
-    shortTitle: 'Private & Milestones',
-    tagline: 'Weddings, Birthdays, Anniversaries & Family Gatherings',
+    title: 'Corporate & Institutional Events',
+    shortTitle: 'Corporate & Institutional',
+    tagline: 'Corporate Conferences, College Fests & Government Functions',
     description:
-      'Intimate personal celebrations and grand family milestones—styled around warm hospitality, custom florals, and attentive guest pacing.',
+      'High-discipline staging, broadcast AV, accreditation control, and ceremonial protocol for enterprises, universities, and civic institutions.',
+    image: media.corporateSummit,
+    alt: 'SHETTIYAR GROUP corporate summit staging and formal ballroom conference setup',
+    secondaryImage: media.lampLighting,
+    secondaryAlt: 'Inaugural lamp lighting ceremony on stage for an educational institution event',
+    galleryCategory: 'Corporate Events',
+    primaryQuoteOption: 'Corporate Events',
+    leadAnchor: 'Sachin VA · Event Manager',
+  },
+  {
+    id: 'weddings-celebrations',
+    number: '02',
+    title: 'Weddings & Private Celebrations',
+    shortTitle: 'Weddings & Celebrations',
+    tagline: 'Weddings, Receptions, Birthdays & Private Soirées',
+    description:
+      'Bespoke mandap architecture, reception styling, milestone birthdays, and warm concierge care designed around close-knit family moments.',
+    image: media.gardenBanquet,
+    alt: 'Outdoor garden banquet table arrangement paired with a warm candle-wall backdrop',
+    secondaryImage: media.floralArchBuild,
+    secondaryAlt: 'Production crew styling a grand crimson floral entrance arch on site',
     galleryCategory: 'Weddings & Celebrations',
+    primaryQuoteOption: 'Weddings & Receptions',
     leadAnchor: 'Santhosh Kumar D · Hospitality Coordinator',
   },
   {
     id: 'cultural-festive',
-    number: '02',
-    title: 'Cultural, Festive & Culinary Events',
-    shortTitle: 'Cultural & Festive',
-    tagline: 'Ganesha Festival, Kannada Rajyotsava, New Year, Cake Fest & Concerts',
+    number: '03',
+    title: 'Cultural, Festive & Entertainment Events',
+    shortTitle: 'Cultural & Entertainment',
+    tagline: 'Ganesha Festival, Kannada Rajyotsava, New Year, Cake Fests & Live Concerts',
     description:
-      'Heritage community festivals, seasonal city countdowns, culinary showcases, and live stage productions built for vibrant public participation.',
+      'Heritage community festivals, live stage concerts, midnight countdown galas, and culinary showcases engineered for vibrant public energy.',
+    image: media.eveningStage,
+    alt: 'Illuminated open-air entertainment stage and evening guest seating',
+    secondaryImage: media.culturalMandap,
+    secondaryAlt: 'Heritage courtyard mandap styled with roses and traditional golden accents',
     galleryCategory: 'Cultural & Festive Events',
+    primaryQuoteOption: 'Entertainment Events',
     leadAnchor: 'Shiva Shankar S · Event Curator',
   },
   {
-    id: 'corporate-institutional',
-    number: '03',
-    title: 'Corporate, Campus & Civic Events',
-    shortTitle: 'Corporate & Civic',
-    tagline: 'Leadership Forums, College Fests & Government Ceremonies',
+    id: 'brand-promotional',
+    number: '04',
+    title: 'Brand Activations & Promotional Events',
+    shortTitle: 'Brand & Promotional',
+    tagline: 'Experiential Brand Booths, Retail Kiosks, Roadshows & Live Sampling',
     description:
-      'High-discipline staging, broadcast AV, accreditation control, and official protocol for enterprises, universities, and civic institutions.',
-    galleryCategory: 'Corporate Events',
-    leadAnchor: 'Sachin VA · Event Manager',
+      'Tactile pop-up environments, high-footfall retail kiosks, roadshow circuits, and structured consumer sampling built for measurable on-ground impact.',
+    image: media.mallActivation,
+    alt: 'Custom circular retail brand activation pavilion engaging mall visitors',
+    secondaryImage: media.promoCampaigns,
+    secondaryAlt: 'High-footfall promotional kiosks and consumer product sampling outreach',
+    galleryCategory: 'Promotional Events',
+    primaryQuoteOption: 'Brand Activations',
+    leadAnchor: 'Purshotam · Promotion Coordinator',
   },
   {
-    id: 'brand-digital',
-    number: '04',
-    title: 'Brand Experience & Digital Growth',
-    shortTitle: 'Brand & Digital',
-    tagline: 'Brand Activations, Promotions, Content & Influencer Marketing',
+    id: 'content-influencer',
+    number: '05',
+    title: 'Content & Influencer Marketing',
+    shortTitle: 'Content & Influencer',
+    tagline: 'Editorial Event Films, Social Kits & Regional Creator Collaborations',
     description:
-      'Tactile physical installations, high-footfall retail outreach, editorial recap media, and regional creator collaborations working as one campaign.',
+      'Campaign storytelling, same-day reels and photography, curated regional creator casting, and VIP creator hosting that extend live moments online.',
+    image: media.brandLounge,
+    alt: 'Luxury brand lounge hosts welcoming VIP guests and creators',
+    secondaryImage: media.fashionDesk,
+    secondaryAlt: 'Curated boutique showcase desk integrated with branded visual displays',
     galleryCategory: 'Brand Activations',
+    primaryQuoteOption: 'Content Marketing',
     leadAnchor: 'Purshotam · Promotion Coordinator',
   },
 ];
@@ -60,8 +96,8 @@ export const allServices = [
   // 01 — Private & Milestone Celebrations
   {
     id: 'weddings-receptions',
-    classificationId: 'private-milestones',
-    classificationTitle: 'Private & Milestone Celebrations',
+    classificationId: 'weddings-celebrations',
+    classificationTitle: 'Weddings & Private Celebrations',
     number: '01',
     category: 'Weddings & Celebrations',
     galleryCategory: 'Weddings & Celebrations',
@@ -93,8 +129,8 @@ export const allServices = [
   },
   {
     id: 'birthday-celebrations',
-    classificationId: 'private-milestones',
-    classificationTitle: 'Private & Milestone Celebrations',
+    classificationId: 'weddings-celebrations',
+    classificationTitle: 'Weddings & Private Celebrations',
     number: '02',
     category: 'Birthday Celebrations',
     galleryCategory: 'Weddings & Celebrations',
@@ -126,8 +162,8 @@ export const allServices = [
   },
   {
     id: 'anniversaries-soirees',
-    classificationId: 'private-milestones',
-    classificationTitle: 'Private & Milestone Celebrations',
+    classificationId: 'weddings-celebrations',
+    classificationTitle: 'Weddings & Private Celebrations',
     number: '03',
     category: 'Anniversaries & Private Soirées',
     galleryCategory: 'Weddings & Celebrations',
@@ -162,7 +198,7 @@ export const allServices = [
   {
     id: 'ganesha-festival',
     classificationId: 'cultural-festive',
-    classificationTitle: 'Cultural, Festive & Culinary Events',
+    classificationTitle: 'Cultural, Festive & Entertainment Events',
     number: '04',
     category: 'Ganesha Festival',
     galleryCategory: 'Cultural & Festive Events',
@@ -195,7 +231,7 @@ export const allServices = [
   {
     id: 'kannada-rajyotsava',
     classificationId: 'cultural-festive',
-    classificationTitle: 'Cultural, Festive & Culinary Events',
+    classificationTitle: 'Cultural, Festive & Entertainment Events',
     number: '05',
     category: 'Kannada Rajyotsava',
     galleryCategory: 'Cultural & Festive Events',
@@ -228,7 +264,7 @@ export const allServices = [
   {
     id: 'new-year-celebrations',
     classificationId: 'cultural-festive',
-    classificationTitle: 'Cultural, Festive & Culinary Events',
+    classificationTitle: 'Cultural, Festive & Entertainment Events',
     number: '06',
     category: 'New Year Celebrations',
     galleryCategory: 'Entertainment Events',
@@ -261,7 +297,7 @@ export const allServices = [
   {
     id: 'cake-fest',
     classificationId: 'cultural-festive',
-    classificationTitle: 'Cultural, Festive & Culinary Events',
+    classificationTitle: 'Cultural, Festive & Entertainment Events',
     number: '07',
     category: 'Cake Fest & Culinary Fests',
     galleryCategory: 'Entertainment Events',
@@ -294,7 +330,7 @@ export const allServices = [
   {
     id: 'entertainment-events',
     classificationId: 'cultural-festive',
-    classificationTitle: 'Cultural, Festive & Culinary Events',
+    classificationTitle: 'Cultural, Festive & Entertainment Events',
     number: '08',
     category: 'Entertainment Events',
     galleryCategory: 'Entertainment Events',
@@ -329,7 +365,7 @@ export const allServices = [
   {
     id: 'corporate-events',
     classificationId: 'corporate-institutional',
-    classificationTitle: 'Corporate, Campus & Civic Events',
+    classificationTitle: 'Corporate & Institutional Events',
     number: '09',
     category: 'Corporate Events',
     galleryCategory: 'Corporate Events',
@@ -362,7 +398,7 @@ export const allServices = [
   {
     id: 'college-events',
     classificationId: 'corporate-institutional',
-    classificationTitle: 'Corporate, Campus & Civic Events',
+    classificationTitle: 'Corporate & Institutional Events',
     number: '10',
     category: 'College Events',
     galleryCategory: 'College Events',
@@ -395,7 +431,7 @@ export const allServices = [
   {
     id: 'government-events',
     classificationId: 'corporate-institutional',
-    classificationTitle: 'Corporate, Campus & Civic Events',
+    classificationTitle: 'Corporate & Institutional Events',
     number: '11',
     category: 'Government Events',
     galleryCategory: 'Government Events',
@@ -429,8 +465,8 @@ export const allServices = [
   // 04 — Brand Experience & Digital Growth
   {
     id: 'brand-activations',
-    classificationId: 'brand-digital',
-    classificationTitle: 'Brand Experience & Digital Growth',
+    classificationId: 'brand-promotional',
+    classificationTitle: 'Brand Activations & Promotional Events',
     number: '12',
     category: 'Brand Activations',
     galleryCategory: 'Brand Activations',
@@ -462,8 +498,8 @@ export const allServices = [
   },
   {
     id: 'promotional-events',
-    classificationId: 'brand-digital',
-    classificationTitle: 'Brand Experience & Digital Growth',
+    classificationId: 'brand-promotional',
+    classificationTitle: 'Brand Activations & Promotional Events',
     number: '13',
     category: 'Promotional Events',
     galleryCategory: 'Promotional Events',
@@ -495,8 +531,8 @@ export const allServices = [
   },
   {
     id: 'content-marketing',
-    classificationId: 'brand-digital',
-    classificationTitle: 'Brand Experience & Digital Growth',
+    classificationId: 'content-influencer',
+    classificationTitle: 'Content & Influencer Marketing',
     number: '14',
     category: 'Content Marketing',
     galleryCategory: 'Brand Activations',
@@ -528,8 +564,8 @@ export const allServices = [
   },
   {
     id: 'influencer-marketing',
-    classificationId: 'brand-digital',
-    classificationTitle: 'Brand Experience & Digital Growth',
+    classificationId: 'content-influencer',
+    classificationTitle: 'Content & Influencer Marketing',
     number: '15',
     category: 'Influencer Marketing',
     galleryCategory: 'Brand Activations',
@@ -562,7 +598,7 @@ export const allServices = [
   {
     id: 'mice-business-events',
     classificationId: 'corporate-institutional',
-    classificationTitle: 'Corporate, Campus & Civic Events',
+    classificationTitle: 'Corporate & Institutional Events',
     number: '16',
     category: 'MICE & Business Events',
     galleryCategory: 'Corporate Events',

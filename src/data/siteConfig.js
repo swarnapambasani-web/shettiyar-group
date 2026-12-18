@@ -40,12 +40,10 @@ export const siteConfig = {
   navLinks: [
     { label: 'Home', id: 'home' },
     { label: 'About Us', id: 'about' },
-    { label: 'Services', id: 'services' },
-    { label: 'Promotional Events', id: 'promotional-events' },
     { label: 'Our Journey', id: 'our-journey' },
-    { label: 'How We Work', id: 'how-we-work' },
+    { label: 'Services', id: 'services' },
+    { label: 'Gallery', id: 'gallery' },
     { label: 'Testimonials', id: 'testimonials' },
-    { label: 'Events & Gallery', id: 'gallery' },
     { label: 'Contact Us', id: 'contact' },
   ],
 };

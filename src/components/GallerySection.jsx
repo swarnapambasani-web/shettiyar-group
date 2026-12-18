@@ -23,10 +23,12 @@ const INITIAL_BATCH = 6;
 const BATCH_STEP = 6;
 
 export function GallerySection({
+  tone = 'charcoal',
   selectedCategory,
   onCategoryChange,
   onEnquireCategory,
 }) {
+  const sectionClass = tone === 'black' ? 'section--black' : 'section--charcoal';
   const prefersReduced = useReducedMotion();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -145,7 +147,7 @@ export function GallerySection({
   };
 
   return (
-    <section className="section section--charcoal section--ambient-silk" id="gallery">
+    <section className={`section ${sectionClass} section--ambient-silk`} id="gallery">
       <div className="container">
         <Reveal>
           <div className="featured-header">

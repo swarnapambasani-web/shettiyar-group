@@ -8,19 +8,19 @@ import { Reveal } from './Reveal';
 
 const disciplineTargets = [
   {
-    label: 'Explore Celebrations & Festive Stages',
+    label: 'Cultural & Entertainment',
     targetSection: 'services',
     classificationId: 'cultural-festive',
   },
   {
-    label: 'See Our 4-Stage Delivery Flow',
+    label: '4-Stage Delivery Flow',
     targetSection: 'how-we-work',
     classificationId: null,
   },
   {
-    label: 'Explore Brand & Creator Practices',
+    label: 'Content & Influencer',
     targetSection: 'services',
-    classificationId: 'brand-digital',
+    classificationId: 'content-influencer',
   },
 ];
 
@@ -32,8 +32,8 @@ export function AboutSection({ onSelectClassification }) {
     target: collageRef,
     offset: ['start end', 'end start'],
   });
-  const primaryY = useTransform(scrollYProgress, [0, 1], ['16px', '-16px']);
-  const secondaryY = useTransform(scrollYProgress, [0, 1], ['-20px', '20px']);
+  const primaryY = useTransform(scrollYProgress, [0, 1], ['14px', '-14px']);
+  const insetY = useTransform(scrollYProgress, [0, 1], ['-18px', '18px']);
 
   const handleDisciplineAction = (target) => {
     if (target.classificationId) {
@@ -45,26 +45,65 @@ export function AboutSection({ onSelectClassification }) {
   return (
     <section className="section section--charcoal section--ambient-silk" id="about">
       <div className="container">
-        <div className="intro-split" style={{ marginBottom: '3.75rem' }}>
+        {/* Band 1: Editorial Visual Composition (Left) + Concise Studio Identity (Right) */}
+        <div className="about-editorial-hero">
           <Reveal direction="left">
-            <div className="intro-split__copy">
+            <div ref={collageRef} className="about-visual-stack">
+              <motion.figure
+                className="media-frame about-visual-stack__main"
+                style={prefersReduced ? undefined : { y: primaryY }}
+              >
+                <img
+                  src={story.primaryImage}
+                  alt={story.primaryAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </motion.figure>
+
+              <motion.figure
+                className="media-frame about-visual-stack__inset"
+                style={prefersReduced ? undefined : { y: insetY }}
+              >
+                <img
+                  src={story.secondaryImage}
+                  alt={story.secondaryAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption className="about-visual-stack__tag">On-Site Direction</figcaption>
+              </motion.figure>
+            </div>
+          </Reveal>
+
+          <Reveal direction="right" delay={0.08}>
+            <div className="about-identity">
               <span className="eyebrow">About Us · {story.eyebrow}</span>
-              <h2 className="section-title">{story.heading}</h2>
-              {story.paragraphs.map((p) => (
-                <p key={p} style={{ color: 'var(--text-light-muted)', lineHeight: 1.8 }}>
-                  {p}
-                </p>
-              ))}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', paddingTop: '0.4rem' }}>
+              <h2 className="section-title about-identity__heading">
+                Architecture for <span className="serif-italic">live gatherings</span> and brand
+                moments.
+              </h2>
+              <p className="about-identity__lead">{story.lead}</p>
+
+              <dl className="about-highlights" aria-label="Company snapshot">
+                {story.highlights.map((item) => (
+                  <div key={item.label} className="about-highlight-item">
+                    <dt className="about-highlight-item__label">{item.label}</dt>
+                    <dd className="about-highlight-item__value">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="about-identity__actions">
                 <button
                   type="button"
-                  className="btn btn--outline-gold btn--sm"
+                  className="btn btn--gold btn--sm"
                   onClick={() => {
-                    onSelectClassification?.('all');
+                    onSelectClassification?.('corporate-institutional');
                     scrollToSection('services');
                   }}
                 >
-                  Browse Classified Services
+                  Explore 5 Service Practices
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
                 <button
@@ -72,65 +111,65 @@ export function AboutSection({ onSelectClassification }) {
                   className="btn btn--outline-gold btn--sm"
                   onClick={() => scrollToSection('how-we-work')}
                 >
-                  Our Delivery Flow
+                  How We Deliver
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
               </div>
             </div>
           </Reveal>
+        </div>
 
-          <Reveal direction="right" delay={0.1}>
-            <div ref={collageRef} className="intro-collage">
-              <motion.div
-                className="media-frame intro-collage__primary"
-                style={prefersReduced ? undefined : { y: primaryY }}
-              >
-                <img
-                  src={story.primaryImage}
-                  alt="Grand event hall illuminated by chandeliers"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </motion.div>
-              <motion.div
-                className="media-frame intro-collage__secondary"
-                style={prefersReduced ? undefined : { y: secondaryY }}
-              >
-                <img
-                  src={story.secondaryImage}
-                  alt="Gold charger plate and crystal stemware table setting"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </motion.div>
-            </div>
+        {/* Band 2: Structured Studio Pillars (Left) + Wide Feature Event Frame (Right) */}
+        <div className="about-pillars-band">
+          <div className="about-pillars-ledger" aria-label="Core studio disciplines">
+            {disciplines.map((item, idx) => {
+              const linkTarget = disciplineTargets[idx] || disciplineTargets[0];
+              return (
+                <Reveal key={item.num} delay={idx * 0.07}>
+                  <article className="about-pillar-row">
+                    <span className="about-pillar-row__num">{item.num}</span>
+                    <div className="about-pillar-row__content">
+                      <h3 className="about-pillar-row__title">{item.title}</h3>
+                      <p className="about-pillar-row__body">{item.body}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="about-pillar-row__cta"
+                      onClick={() => handleDisciplineAction(linkTarget)}
+                    >
+                      <span>{linkTarget.label}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </button>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal direction="scale" delay={0.1}>
+            <figure className="media-frame about-feature-frame">
+              <img
+                src={story.featureStripImage}
+                alt={story.featureStripAlt}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="about-feature-frame__caption">
+                <span>{story.featureStripCaption}</span>
+                <button
+                  type="button"
+                  className="about-feature-frame__link"
+                  onClick={() => scrollToSection('gallery')}
+                >
+                  <span>See Full Gallery</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </button>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
 
-        <div className="about-disciplines-grid" aria-label="Core studio disciplines">
-          {disciplines.map((item, idx) => {
-            const linkTarget = disciplineTargets[idx] || disciplineTargets[0];
-            return (
-              <Reveal key={item.num} delay={idx * 0.09} direction="scale">
-                <article className="about-discipline-card">
-                  <span className="about-discipline-card__num">{item.num}</span>
-                  <h3 className="about-discipline-card__title">{item.title}</h3>
-                  <p className="about-discipline-card__body">{item.body}</p>
-                  <button
-                    type="button"
-                    className="inline-link-btn"
-                    onClick={() => handleDisciplineAction(linkTarget)}
-                  >
-                    <span>{linkTarget.label}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </button>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {/* Meet Our Team Subsection (No photos or image placeholders) */}
+        {/* Band 3: Meet Our Team Subsection (No photos or image placeholders) */}
         <div className="about-team-block" aria-labelledby="meet-our-team-heading">
           <Reveal>
             <div className="about-team-header-row">

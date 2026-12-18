@@ -6,14 +6,24 @@ import { ScrollFlowLines } from '../components/ScrollFlowLines';
 import { HomeHero } from '../components/Hero';
 import { AboutSection } from '../components/AboutSection';
 import { ServicesSection } from '../components/ServicesSection';
-import { PromotionalEventsSection } from '../components/PromotionalEventsSection';
 import { JourneyInNumbers } from '../components/JourneyInNumbers';
 import { HowWeWork } from '../components/HowWeWork';
 import { Testimonial } from '../components/Testimonial';
 import { GallerySection } from '../components/GallerySection';
 import { ContactSection } from '../components/ContactSection';
-import { scrollToSection, siteConfig } from '../data/siteConfig';
+import { scrollToSection } from '../data/siteConfig';
 import '../styles/home.css';
+
+const OBSERVED_SECTION_IDS = [
+  'home',
+  'about',
+  'our-journey',
+  'services',
+  'how-we-work',
+  'gallery',
+  'testimonials',
+  'contact',
+];
 
 export function Home() {
   const [activeSection, setActiveSection] = useState('home');
@@ -39,8 +49,7 @@ export function Home() {
   };
 
   useEffect(() => {
-    const sectionIds = siteConfig.navLinks.map((item) => item.id);
-    const elements = sectionIds
+    const elements = OBSERVED_SECTION_IDS
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -52,7 +61,8 @@ export function Home() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible.length > 0 && visible[0].target.id) {
-          setActiveSection(visible[0].target.id);
+          const id = visible[0].target.id;
+          setActiveSection(id === 'how-we-work' ? 'services' : id);
         }
       },
       {
@@ -85,38 +95,33 @@ export function Home() {
         {/* 2. About Us */}
         <AboutSection onSelectClassification={setSelectedClassification} />
 
-        {/* 3. Classified Services */}
+        {/* 3. Our Journey in Numbers */}
+        <JourneyInNumbers tone="black" />
+
+        {/* 4. Services */}
         <ServicesSection
+          tone="charcoal"
           activeClassification={selectedClassification}
           onClassificationChange={setSelectedClassification}
           onSelectService={handleSelectServiceForQuote}
           onViewGalleryCategory={setSelectedGalleryCategory}
         />
 
-        {/* 4. Promotional Events */}
-        <PromotionalEventsSection
-          tone="charcoal"
-          onSelectService={handleSelectServiceForQuote}
-          onViewGalleryCategory={setSelectedGalleryCategory}
-        />
-
-        {/* 5. Our Journey in Numbers */}
-        <JourneyInNumbers tone="black" />
-
-        {/* 6. How We Work */}
+        {/* 5. How We Work */}
         <HowWeWork tone="ivory" />
 
-        {/* 7. Testimonials */}
-        <Testimonial onSelectService={handleSelectServiceForQuote} />
-
-        {/* 8. Our Events & Gallery */}
+        {/* 6. Gallery */}
         <GallerySection
+          tone="black"
           selectedCategory={selectedGalleryCategory}
           onCategoryChange={setSelectedGalleryCategory}
           onEnquireCategory={handleSelectServiceForQuote}
         />
 
-        {/* 9. Contact Us */}
+        {/* 7. Testimonials */}
+        <Testimonial tone="charcoal" onSelectService={handleSelectServiceForQuote} />
+
+        {/* 8. Contact Us */}
         <ContactSection
           preselectedEventType={quotePrefill.eventType}
           preselectedNote={quotePrefill.note}

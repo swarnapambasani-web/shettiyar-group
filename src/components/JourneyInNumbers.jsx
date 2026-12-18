@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { journeyData } from '../data/journey';
+import { media } from '../data/media';
 import { scrollToSection } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
@@ -79,78 +80,87 @@ export function JourneyInNumbers({ tone = 'black' }) {
     <section className={`section ${sectionClass} section--ambient-silk`} id="our-journey">
       <div className="container">
         <Reveal>
-          <div className="journey-header">
-            <div>
-              <span className="eyebrow">{sectionTitle}</span>
-              <h2 className="section-title">{heading}</h2>
-              <p className="journey-subtitle">
-                {eyebrow} · {subtitle}
-              </p>
+          <div className="journey-showcase">
+            {/* Full-Width Editorial Visual Banner */}
+            <div className="journey-banner">
+              <div className="journey-banner__media" aria-hidden="true">
+                <img
+                  src={media.lawnDecorShowcase}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="journey-banner__scrim" />
+              </div>
+
+              <div className="journey-banner__content">
+                <div className="journey-banner__copy">
+                  <span className="eyebrow">{sectionTitle}</span>
+                  <h2 className="section-title journey-banner__title">{heading}</h2>
+                  <p className="journey-subtitle">
+                    {eyebrow} · {subtitle}
+                  </p>
+                </div>
+
+                <div className="journey-header__actions">
+                  <button
+                    type="button"
+                    className="btn btn--outline-gold btn--sm"
+                    onClick={() => scrollToSection('how-we-work')}
+                  >
+                    See How We Deliver
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--gold btn--sm"
+                    onClick={() => scrollToSection('gallery')}
+                  >
+                    View Delivered Floors
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             </div>
-            <div className="journey-header__actions">
-              <button
-                type="button"
-                className="btn btn--outline-gold btn--sm"
-                onClick={() => scrollToSection('how-we-work')}
-              >
-                See How We Deliver
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="btn btn--gold btn--sm"
-                onClick={() => scrollToSection('gallery')}
-              >
-                View Delivered Floors
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
+
+            {/* Architectural Unified Metric Bar */}
+            <div className="journey-metric-bar" aria-label="Five-year performance metrics">
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Total Revenue</span>
+                <div className="journey-kpi__value">
+                  <AnimatedCounter value={totalRevenueLakhs} prefix="₹" suffix=" L" />
+                </div>
+                <span className="journey-kpi__note">{periodRange}</span>
+              </div>
+
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Projects Completed</span>
+                <div className="journey-kpi__value">
+                  <AnimatedCounter value={projectsCompleted} />
+                </div>
+                <span className="journey-kpi__note">Five-year total across all practices</span>
+              </div>
+
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Period</span>
+                <div className="journey-kpi__value">
+                  <AnimatedCounter value={periodYears} suffix=" Years" />
+                </div>
+                <span className="journey-kpi__note">{periodRange}</span>
+              </div>
+
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Revenue Growth</span>
+                <div className="journey-kpi__value">
+                  <AnimatedCounter value={revenueGrowthPct} suffix="%" decimals={1} />
+                </div>
+                <span className="journey-kpi__note">Five-year trajectory</span>
+              </div>
             </div>
           </div>
         </Reveal>
 
-        <div className="journey-kpis">
-          <Reveal delay={0.04} direction="scale">
-            <div className="journey-kpi-card" style={{ height: '100%' }}>
-              <span className="journey-kpi__label">Total Revenue</span>
-              <div className="journey-kpi__value">
-                <AnimatedCounter value={totalRevenueLakhs} prefix="₹" suffix=" L" />
-              </div>
-              <span className="journey-kpi__note">{periodRange}</span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.12} direction="scale">
-            <div className="journey-kpi-card" style={{ height: '100%' }}>
-              <span className="journey-kpi__label">Projects Completed</span>
-              <div className="journey-kpi__value">
-                <AnimatedCounter value={projectsCompleted} />
-              </div>
-              <span className="journey-kpi__note">Five-year total across all practices</span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.2} direction="scale">
-            <div className="journey-kpi-card" style={{ height: '100%' }}>
-              <span className="journey-kpi__label">Period</span>
-              <div className="journey-kpi__value">
-                <AnimatedCounter value={periodYears} suffix=" Years" />
-              </div>
-              <span className="journey-kpi__note">{periodRange}</span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.28} direction="scale">
-            <div className="journey-kpi-card" style={{ height: '100%' }}>
-              <span className="journey-kpi__label">Revenue Growth</span>
-              <div className="journey-kpi__value">
-                <AnimatedCounter value={revenueGrowthPct} suffix="%" decimals={1} />
-              </div>
-              <span className="journey-kpi__note">Five-year trajectory</span>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.12}>
+        <Reveal delay={0.1}>
           <div className="journey-bridge-bar">
             <p
               style={{

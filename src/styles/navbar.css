@@ -82,14 +82,14 @@
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: clamp(0.45rem, 0.72vw, 0.95rem);
+  gap: clamp(0.75rem, 1.35vw, 1.55rem);
 }
 
 .navbar__link {
   position: relative;
-  font-size: clamp(0.62rem, 0.66vw, 0.72rem);
+  font-size: clamp(0.68rem, 0.74vw, 0.78rem);
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
@@ -215,7 +215,7 @@
   color: var(--text-light-muted);
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1080px) {
   .navbar__links,
   .navbar__cta {
     display: none;
