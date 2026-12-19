@@ -2116,35 +2116,23 @@
   color: var(--text-dark-muted);
 }
 
-/* Our Journey in Numbers — Asymmetrical Architectural Glass Bento */
-.journey-bento {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 1.25rem;
-  align-items: stretch;
-  margin-bottom: 1.25rem;
+/* Our Journey in Numbers — Full-Width Editorial Visual Banner + Metric Bar */
+.journey-showcase {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  background: var(--color-charcoal);
+  box-shadow: var(--shadow-gold);
+  margin-bottom: 1.5rem;
 }
 
 .journey-banner {
   position: relative;
-  min-height: clamp(320px, 32vw, 410px);
+  min-height: clamp(230px, 28vw, 310px);
   display: flex;
   align-items: flex-end;
-  padding: clamp(1.75rem, 3.2vw, 2.75rem);
-  border-radius: 18px;
-  border: 1px solid var(--glass-border);
+  padding: clamp(1.75rem, 3.5vw, 3rem);
   overflow: hidden;
-  box-shadow: var(--glass-shadow);
-}
-
-.journey-banner::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(229, 199, 122, 0.16);
-  pointer-events: none;
-  z-index: 2;
 }
 
 .journey-banner__media {
@@ -2159,111 +2147,52 @@
   object-fit: cover;
   object-position: center 45%;
   filter: saturate(0.95) brightness(0.76);
-  transition: transform var(--transition-image);
-}
-
-.journey-banner:hover .journey-banner__media img {
-  transform: scale(1.03);
 }
 
 .journey-banner__scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-      115deg,
+      95deg,
       rgba(10, 9, 8, 0.92) 0%,
       rgba(10, 9, 8, 0.68) 54%,
-      rgba(10, 9, 8, 0.36) 100%
+      rgba(10, 9, 8, 0.42) 100%
     ),
-    linear-gradient(to top, rgba(10, 9, 8, 0.96) 0%, rgba(10, 9, 8, 0.3) 65%, rgba(10, 9, 8, 0.45) 100%);
+    linear-gradient(to top, rgba(10, 9, 8, 0.94) 0%, rgba(10, 9, 8, 0.25) 65%, rgba(10, 9, 8, 0.45) 100%);
 }
 
 .journey-banner__content {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   width: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 1.6rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
 .journey-banner__title {
   color: var(--color-white);
-  font-size: clamp(2rem, 3.4vw, 3.1rem);
 }
 
 .journey-metric-bar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-gold);
+  background: linear-gradient(180deg, rgba(18, 16, 13, 0.98) 0%, rgba(10, 9, 8, 1) 100%);
 }
 
 .journey-metric-cell {
-  position: relative;
-  padding: clamp(1.35rem, 2.2vw, 1.75rem);
-  border-radius: 16px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-surface);
-  backdrop-filter: blur(14px) saturate(1.12);
-  -webkit-backdrop-filter: blur(14px) saturate(1.12);
-  box-shadow: var(--glass-shadow);
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.65rem;
-  overflow: hidden;
-  transition: transform var(--transition-base),
-    border-color var(--transition-base),
-    box-shadow var(--transition-base);
+  gap: 0.4rem;
+  border-right: 1px solid rgba(201, 161, 59, 0.22);
 }
 
-.journey-metric-cell::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(229, 199, 122, 0.72), transparent);
-  opacity: 0.5;
-  transition: left 0.35s ease, right 0.35s ease, opacity 0.35s ease;
-}
-
-.journey-metric-cell--accent {
-  background: var(--glass-surface-accent);
-  border-color: rgba(201, 161, 59, 0.38);
-}
-
-.journey-metric-cell--accent::before {
-  opacity: 0.9;
-}
-
-.journey-metric-cell:hover {
-  transform: translateY(-4px);
-  border-color: var(--glass-border-hover);
-  box-shadow: var(--glass-shadow-hover);
-}
-
-.journey-metric-cell:hover::before {
-  left: 0;
-  right: 0;
-  opacity: 1;
-}
-
-.journey-metric-cell__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.journey-metric-cell__idx {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.95rem;
-  color: rgba(229, 199, 122, 0.55);
+.journey-metric-cell:last-child {
+  border-right: 0;
 }
 
 .journey-header {
@@ -2687,31 +2616,21 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 0.95rem 1.35rem;
-  border-radius: 14px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(201, 161, 59, 0.18);
 }
 
-.journey-bridge-bar .inline-link-btn {
-  margin-top: 0;
-  padding-top: 0;
-}
-
-/* Contact Form — Translucent Obsidian Glass & Fine Gold Architectural Panels */
+/* Contact Form */
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(1.5rem, 3.5vw, 2.5rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
   scroll-margin-top: calc(var(--nav-offset) + 1rem);
 }
 
 .contact-card {
   position: relative;
-  height: 100%;
   padding: clamp(1.75rem, 3.2vw, 2.65rem);
   border-radius: 20px;
   background: var(--glass-surface-elevated);
@@ -2725,8 +2644,7 @@
   flex-direction: column;
 }
 
-.contact-card::before,
-.contact-form-panel::before {
+.contact-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -2775,28 +2693,18 @@
 }
 
 .contact-form-panel {
-  position: relative;
-  padding: clamp(1.75rem, 3.2vw, 2.85rem);
-  border-radius: 20px;
-  background: var(--glass-surface-elevated);
-  backdrop-filter: blur(16px) saturate(1.14);
-  -webkit-backdrop-filter: blur(16px) saturate(1.14);
-  color: var(--color-ivory);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  overflow: hidden;
-}
-
-.contact-form-panel__header {
-  padding-bottom: 1.4rem;
-  margin-bottom: 1.6rem;
-  border-bottom: 1px solid rgba(201, 161, 59, 0.2);
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-ivory);
+  color: var(--text-dark);
+  border: 1px solid var(--color-gold);
+  box-shadow: var(--shadow-gold);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem 1.25rem;
+  gap: 1.25rem;
 }
 
 .form-field {
@@ -2810,30 +2718,26 @@
 }
 
 .form-label {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-black);
 }
 
-.contact-form-panel .form-label {
-  color: var(--color-gold-champagne);
-}
-
 .form-required {
-  color: #e87a7a;
+  color: #9e2a2b;
 }
 
 .form-input {
   width: 100%;
   padding: 0.88rem 1rem;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(8, 8, 8, 0.22);
   background-color: var(--color-white);
   color: var(--color-black);
-  font-size: 0.96rem;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-input:focus {
@@ -2842,41 +2746,13 @@
   box-shadow: 0 0 0 3px rgba(201, 161, 59, 0.2);
 }
 
-.contact-form-panel .form-input {
-  background-color: rgba(10, 9, 8, 0.62);
-  border: 1px solid rgba(201, 161, 59, 0.26);
-  color: var(--color-white);
-  color-scheme: dark;
-}
-
-.contact-form-panel .form-input::placeholder {
-  color: rgba(245, 240, 230, 0.42);
-}
-
-.contact-form-panel .form-input:hover {
-  border-color: rgba(229, 199, 122, 0.45);
-}
-
-.contact-form-panel .form-input:focus {
-  background-color: rgba(14, 12, 10, 0.84);
-  border-color: var(--color-gold-champagne);
-  box-shadow: 0 0 0 3px rgba(201, 161, 59, 0.18);
-}
-
-.contact-form-panel select.form-input option,
-.contact-form-panel select.form-input optgroup {
-  background-color: #141210;
-  color: var(--color-ivory);
-}
-
-.form-input--error,
-.contact-form-panel .form-input--error {
-  border-color: #e26d6d;
+.form-input--error {
+  border-color: #9e2a2b;
 }
 
 .form-error {
-  font-size: 0.78rem;
-  color: #f08c8c;
+  font-size: 0.8rem;
+  color: #9e2a2b;
 }
 
 .form-alert-error {
@@ -2885,10 +2761,10 @@
   gap: 0.65rem;
   padding: 0.9rem 1rem;
   margin-bottom: 1.25rem;
-  border-radius: 10px;
-  border: 1px solid rgba(226, 109, 109, 0.6);
-  background-color: rgba(158, 42, 43, 0.18);
-  color: #f8baba;
+  border-radius: var(--radius-sm);
+  border: 1px solid #9e2a2b;
+  background-color: rgba(158, 42, 43, 0.08);
+  color: #7d1e1f;
   font-size: 0.88rem;
 }
 
@@ -2900,51 +2776,35 @@
 }
 
 .scope-chip {
-  padding: 0.48rem 0.92rem;
+  padding: 0.48rem 0.9rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(201, 161, 59, 0.26);
-  background-color: rgba(10, 9, 8, 0.54);
-  color: var(--color-ivory);
-  font-size: 0.76rem;
+  border: 1px solid rgba(8, 8, 8, 0.24);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-size: 0.78rem;
   font-weight: 500;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease,
-    transform 0.22s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .scope-chip:hover {
-  border-color: var(--color-gold-champagne);
-  background-color: rgba(201, 161, 59, 0.12);
-  color: var(--color-gold-champagne);
-  transform: translateY(-1px);
+  border-color: var(--color-gold-deep);
 }
 
 .scope-chip--active {
-  background: linear-gradient(135deg, var(--color-gold-champagne) 0%, var(--color-gold) 100%);
-  color: var(--color-black);
-  border-color: var(--color-gold-champagne);
-  font-weight: 600;
-}
-
-.scope-chip--active:hover {
-  color: var(--color-black);
-  background: linear-gradient(135deg, #f0d792 0%, var(--color-gold-champagne) 100%);
+  background-color: var(--color-black);
+  color: var(--color-gold-champagne);
+  border-color: var(--color-gold);
 }
 
 .quote-summary-box {
-  padding: 1.35rem 1.45rem;
-  border-radius: 14px;
-  background: rgba(10, 9, 8, 0.64);
-  border: 1px solid rgba(201, 161, 59, 0.34);
-  color: var(--color-ivory);
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gold);
   display: grid;
   gap: 0.55rem;
   font-size: 0.92rem;
   margin-bottom: 1.75rem;
-}
-
-.quote-summary-box strong {
-  color: var(--color-gold-champagne);
-  font-weight: 600;
 }
 
 .contact-info-label {
@@ -3188,29 +3048,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-}
-
-.team-directory-card__monogram {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  border: 1px solid rgba(229, 199, 122, 0.38);
-  background: linear-gradient(145deg, rgba(201, 161, 59, 0.16), rgba(10, 9, 8, 0.7));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-gold-champagne);
-  box-shadow: inset 0 1px 0 rgba(229, 199, 122, 0.25);
-  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
-}
-
-.team-directory-card:hover .team-directory-card__monogram {
-  border-color: var(--color-gold-champagne);
-  transform: scale(1.04);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(201, 161, 59, 0.18);
 }
 
 .team-directory-card__index {
@@ -3218,6 +3057,7 @@
   font-style: italic;
   font-size: 1.05rem;
   color: rgba(229, 199, 122, 0.58);
+  flex-shrink: 0;
 }
 
 .team-directory-card__body {
@@ -3229,7 +3069,6 @@
 
 .team-directory-card__role {
   display: inline-flex;
-  align-self: flex-start;
   padding: 0.26rem 0.65rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(201, 161, 59, 0.28);
@@ -3246,7 +3085,6 @@
   font-size: clamp(1.32rem, 1.7vw, 1.56rem);
   color: var(--color-white);
   line-height: 1.16;
-  margin-top: 0.15rem;
 }
 
 .team-directory-card--lead .team-directory-card__name {
@@ -3475,12 +3313,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .journey-bento {
-    grid-template-columns: 1fr;
-  }
-
   .journey-metric-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-metric-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .journey-metric-cell:nth-child(1),
+  .journey-metric-cell:nth-child(2) {
+    border-bottom: 1px solid rgba(201, 161, 59, 0.22);
   }
 
   .journey-kpis,
@@ -3624,6 +3467,15 @@
 
   .journey-metric-bar {
     grid-template-columns: 1fr;
+  }
+
+  .journey-metric-cell {
+    border-right: 0;
+    border-bottom: 1px solid rgba(201, 161, 59, 0.22);
+  }
+
+  .journey-metric-cell:last-child {
+    border-bottom: 0;
   }
 
   .team-directory-slot:last-child:nth-child(odd) {

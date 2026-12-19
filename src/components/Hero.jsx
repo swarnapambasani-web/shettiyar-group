@@ -15,18 +15,12 @@ const heroFade = {
 export function HomeHero({ onSelectClassification }) {
   const prefersReduced = useReducedMotion();
 
-  const [firstSentence, restSentence] = siteConfig.heroHeadline.includes('. ')
+  const headlineLines = siteConfig.heroHeadline.includes('. ')
     ? [
         `${siteConfig.heroHeadline.split('. ')[0]}.`,
         siteConfig.heroHeadline.split('. ').slice(1).join('. '),
       ]
-    : [siteConfig.heroHeadline, ''];
-
-  const firstWords = firstSentence.split(' ');
-  const headlineLines =
-    firstWords.length === 2 && restSentence
-      ? [firstWords[0], firstWords[1], restSentence]
-      : [firstSentence, restSentence].filter(Boolean);
+    : [siteConfig.heroHeadline];
 
   return (
     <section className="hero" id="home" aria-label="Home">

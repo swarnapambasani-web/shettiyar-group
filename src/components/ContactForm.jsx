@@ -262,7 +262,7 @@ export function ContactForm({
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.6rem',
-            color: 'var(--color-gold-champagne)',
+            color: 'var(--color-gold-deep)',
             fontWeight: 700,
             fontSize: '0.82rem',
             letterSpacing: '0.14em',
@@ -274,13 +274,10 @@ export function ContactForm({
           {isDelivered ? 'Quotation Request Submitted' : 'Quotation Brief Validated'}
         </div>
 
-        <h3
-          className="section-title"
-          style={{ fontSize: '2.15rem', color: 'var(--color-white)', marginBottom: '0.85rem' }}
-        >
+        <h3 className="section-title" style={{ fontSize: '2.15rem', marginBottom: '0.85rem' }}>
           Thank you, {data.clientName}.
         </h3>
-        <p style={{ color: 'var(--text-light-muted)', lineHeight: 1.75, marginBottom: '1.25rem' }}>
+        <p style={{ color: 'var(--text-dark-muted)', lineHeight: 1.75, marginBottom: '1.25rem' }}>
           {isDelivered
             ? 'Your event quotation request has been saved to SHETTIYAR GROUP’s enquiry desk. Automated email forwarding can also be connected via SMTP or CRM webhook.'
             : 'All required quotation fields have been validated and formatted below. Note: the backend quotation endpoint could not be reached right now, so please copy this brief or retry.'}
@@ -333,7 +330,7 @@ export function ContactForm({
             <Copy size={15} aria-hidden="true" />
             {copied ? 'Copied Quotation Brief' : 'Copy Quotation Brief'}
           </button>
-          <button type="button" className="btn btn--outline-gold" onClick={handleReset}>
+          <button type="button" className="btn btn--dark" onClick={handleReset}>
             Submit Another Request
           </button>
         </div>
@@ -343,15 +340,12 @@ export function ContactForm({
 
   return (
     <form ref={formRef} className="contact-form-panel" onSubmit={handleSubmit} noValidate>
-      <div className="contact-form-panel__header">
-        <span className="eyebrow">Smart Event Quotation</span>
-        <h2
-          className="section-title"
-          style={{ fontSize: 'clamp(1.85rem, 3vw, 2.35rem)', color: 'var(--color-white)', marginBottom: '0.5rem' }}
-        >
+      <div style={{ marginBottom: '1.75rem' }}>
+        <span className="eyebrow eyebrow--dark">Smart Event Quotation</span>
+        <h2 className="section-title" style={{ fontSize: '2.25rem', marginBottom: '0.5rem' }}>
           Request an Event Quotation
         </h2>
-        <p style={{ fontSize: '0.92rem', color: 'var(--text-light-muted)' }}>
+        <p style={{ fontSize: '0.92rem', color: 'var(--text-dark-muted)' }}>
           Share your event parameters below. Fields marked with{' '}
           <span className="form-required">*</span> are required.
         </p>
@@ -620,10 +614,10 @@ export function ContactForm({
           alignItems: 'flex-start',
           gap: '0.6rem',
           fontSize: '0.82rem',
-          color: 'var(--text-light-muted)',
+          color: 'var(--text-dark-muted)',
         }}
       >
-        <Info size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--color-gold-champagne)' }} />
+        <Info size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--color-gold-deep)' }} />
         <span>
           {siteConfig.quotationEndpoint
             ? 'Your quotation brief will be transmitted securely to SHETTIYAR GROUP.'

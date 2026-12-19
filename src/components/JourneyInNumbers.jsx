@@ -80,8 +80,8 @@ export function JourneyInNumbers({ tone = 'black' }) {
     <section className={`section ${sectionClass} section--ambient-silk`} id="our-journey">
       <div className="container">
         <Reveal>
-          <div className="journey-bento">
-            {/* Left: Framed Editorial Visual Banner */}
+          <div className="journey-showcase">
+            {/* Full-Width Editorial Visual Banner */}
             <div className="journey-banner">
               <div className="journey-banner__media" aria-hidden="true">
                 <img
@@ -123,59 +123,39 @@ export function JourneyInNumbers({ tone = 'black' }) {
               </div>
             </div>
 
-            {/* Right: 2×2 Architectural Translucent Glass KPI Bento */}
+            {/* Architectural Unified Metric Bar */}
             <div className="journey-metric-bar" aria-label="Five-year performance metrics">
-              <article className="journey-metric-cell journey-metric-cell--accent">
-                <div className="journey-metric-cell__top">
-                  <span className="journey-kpi__label">Total Revenue</span>
-                  <span className="journey-metric-cell__idx" aria-hidden="true">
-                    01
-                  </span>
-                </div>
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Total Revenue</span>
                 <div className="journey-kpi__value">
                   <AnimatedCounter value={totalRevenueLakhs} prefix="₹" suffix=" L" />
                 </div>
                 <span className="journey-kpi__note">{periodRange}</span>
-              </article>
+              </div>
 
-              <article className="journey-metric-cell">
-                <div className="journey-metric-cell__top">
-                  <span className="journey-kpi__label">Projects Completed</span>
-                  <span className="journey-metric-cell__idx" aria-hidden="true">
-                    02
-                  </span>
-                </div>
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Projects Completed</span>
                 <div className="journey-kpi__value">
                   <AnimatedCounter value={projectsCompleted} />
                 </div>
                 <span className="journey-kpi__note">Five-year total across all practices</span>
-              </article>
+              </div>
 
-              <article className="journey-metric-cell">
-                <div className="journey-metric-cell__top">
-                  <span className="journey-kpi__label">Period</span>
-                  <span className="journey-metric-cell__idx" aria-hidden="true">
-                    03
-                  </span>
-                </div>
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Period</span>
                 <div className="journey-kpi__value">
                   <AnimatedCounter value={periodYears} suffix=" Years" />
                 </div>
                 <span className="journey-kpi__note">{periodRange}</span>
-              </article>
+              </div>
 
-              <article className="journey-metric-cell journey-metric-cell--accent">
-                <div className="journey-metric-cell__top">
-                  <span className="journey-kpi__label">Revenue Growth</span>
-                  <span className="journey-metric-cell__idx" aria-hidden="true">
-                    04
-                  </span>
-                </div>
+              <div className="journey-metric-cell">
+                <span className="journey-kpi__label">Revenue Growth</span>
                 <div className="journey-kpi__value">
                   <AnimatedCounter value={revenueGrowthPct} suffix="%" decimals={1} />
                 </div>
                 <span className="journey-kpi__note">Five-year trajectory</span>
-              </article>
+              </div>
             </div>
           </div>
         </Reveal>

@@ -24,13 +24,6 @@ const disciplineTargets = [
   },
 ];
 
-function getMonogram(name = '') {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'SG';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
 export function AboutSection({ onSelectClassification }) {
   const { story, disciplines } = aboutData;
   const prefersReduced = useReducedMotion();
@@ -220,15 +213,12 @@ export function AboutSection({ onSelectClassification }) {
                     }`}
                   >
                     <div className="team-directory-card__top">
-                      <span className="team-directory-card__monogram" aria-hidden="true">
-                        {getMonogram(member.name)}
-                      </span>
+                      <span className="team-directory-card__role">{member.designation}</span>
                       <span className="team-directory-card__index">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
                     <div className="team-directory-card__body">
-                      <span className="team-directory-card__role">{member.designation}</span>
                       <h4 className="team-directory-card__name">{member.name}</h4>
                       {member.description && (
                         <p className="team-directory-card__desc">{member.description}</p>
