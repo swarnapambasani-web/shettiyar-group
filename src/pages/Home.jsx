@@ -91,7 +91,7 @@ export function Home() {
 
       <main style={{ flex: 1 }}>
         {/* 1. Home */}
-        <HomeHero onSelectClassification={setSelectedClassification} />
+        <HomeHero />
 
         {/* 2. About Us */}
         <AboutSection onSelectClassification={setSelectedClassification} />

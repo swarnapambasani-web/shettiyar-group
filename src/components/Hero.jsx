@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { heroMediaConfig } from '../data/media';
-import { scrollToSection, siteConfig } from '../data/siteConfig';
+import { siteConfig } from '../data/siteConfig';
 
 const heroFade = {
   hidden: { opacity: 0, y: 18 },
@@ -12,7 +11,7 @@ const heroFade = {
   },
 };
 
-export function HomeHero({ onSelectClassification }) {
+export function HomeHero() {
   const prefersReduced = useReducedMotion();
 
   const headlineLines = siteConfig.heroHeadline.includes('. ')
@@ -59,42 +58,6 @@ export function HomeHero({ onSelectClassification }) {
           <motion.p className="hero__subtitle" variants={prefersReduced ? undefined : heroFade}>
             {siteConfig.subTagline}
           </motion.p>
-
-          <motion.div className="hero__actions" variants={prefersReduced ? undefined : heroFade}>
-            <a
-              href="#quote-form"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('quote-form');
-              }}
-              className="hero__btn hero__btn--primary"
-            >
-              <span className="hero__btn-copy">
-                <span className="hero__btn-kicker">01 · Start a Brief</span>
-                <span className="hero__btn-label">Plan your event</span>
-              </span>
-              <span className="hero__btn-icon" aria-hidden="true">
-                <ArrowUpRight size={17} />
-              </span>
-            </a>
-            <a
-              href="#services"
-              onClick={(e) => {
-                e.preventDefault();
-                onSelectClassification?.('all');
-                scrollToSection('services');
-              }}
-              className="hero__btn hero__btn--secondary"
-            >
-              <span className="hero__btn-copy">
-                <span className="hero__btn-kicker">02 · 5 Practices</span>
-                <span className="hero__btn-label">Explore services</span>
-              </span>
-              <span className="hero__btn-icon" aria-hidden="true">
-                <ArrowUpRight size={17} />
-              </span>
-            </a>
-          </motion.div>
         </motion.div>
       </div>
     </section>
