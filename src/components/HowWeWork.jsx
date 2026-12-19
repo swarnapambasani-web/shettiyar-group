@@ -47,39 +47,61 @@ export function HowWeWork({ tone = 'charcoal' }) {
           )}
 
           <div className="process-timeline">
-            {howWeWorkStages.map((item, idx) => (
-              <Reveal key={item.num} delay={idx * 0.11} direction="scale">
-                <article className="process-stage">
-                  <div className="process-stage__top">
-                    <span className="process-stage__num">{item.num}</span>
-                    <span className="process-stage__badge">{item.stage}</span>
-                  </div>
-                  <h3 className="process-stage__title">{item.title}</h3>
-                  <p className="process-stage__desc">{item.desc}</p>
+            {howWeWorkStages.map((item, idx) => {
+              const stageLabel = item.stage.includes('·')
+                ? item.stage.split('·')[1].trim()
+                : item.stage;
+              const isStaggered = idx % 2 === 1;
+              return (
+                <Reveal
+                  key={item.num}
+                  delay={idx * 0.1}
+                  direction="scale"
+                  className={`process-stage-slot ${
+                    isStaggered ? 'process-stage-slot--stagger' : ''
+                  }`}
+                >
+                  <article className="process-stage">
+                    <div className="process-stage__top">
+                      <span className="process-stage__num">{item.num}</span>
+                      <span className="process-stage__rule" aria-hidden="true" />
+                      <span className="process-stage__badge">{stageLabel}</span>
+                    </div>
 
-                  {idx === 0 && (
-                    <button
-                      type="button"
-                      className="inline-link-btn process-stage__link"
-                      onClick={() => scrollToSection('quote-form')}
-                    >
-                      <span>Share your brief now</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </button>
-                  )}
-                  {idx === howWeWorkStages.length - 1 && (
-                    <button
-                      type="button"
-                      className="inline-link-btn process-stage__link"
-                      onClick={() => scrollToSection('gallery')}
-                    >
-                      <span>See delivered events</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </button>
-                  )}
-                </article>
-              </Reveal>
-            ))}
+                    <div className="process-stage__body">
+                      <h3 className="process-stage__title">{item.title}</h3>
+                      <p className="process-stage__desc">{item.desc}</p>
+                    </div>
+
+                    <div className="process-stage__footer">
+                      {idx === 0 ? (
+                        <button
+                          type="button"
+                          className="inline-link-btn process-stage__link"
+                          onClick={() => scrollToSection('quote-form')}
+                        >
+                          <span>Share your brief now</span>
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      ) : idx === howWeWorkStages.length - 1 ? (
+                        <button
+                          type="button"
+                          className="inline-link-btn process-stage__link"
+                          onClick={() => scrollToSection('gallery')}
+                        >
+                          <span>See delivered events</span>
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      ) : (
+                        <span className="process-stage__phase">
+                          Checkpoint {item.num} · {stageLabel}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </div>

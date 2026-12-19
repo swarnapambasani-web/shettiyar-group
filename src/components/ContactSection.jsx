@@ -64,10 +64,9 @@ export function ContactSection({
             <div className="contact-info-list">
               {hasPhone && (
                 <div className="contact-info-item">
-                  <Phone
-                    size={19}
-                    style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                  />
+                  <span className="contact-info-icon" aria-hidden="true">
+                    <Phone size={17} />
+                  </span>
                   <div>
                     <div className="contact-info-label">Business Phone (Click to Call)</div>
                     <a href={`tel:${phoneRaw}`} className="contact-info-link">
@@ -79,10 +78,9 @@ export function ContactSection({
 
               {hasEmail && (
                 <div className="contact-info-item">
-                  <Mail
-                    size={19}
-                    style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                  />
+                  <span className="contact-info-icon" aria-hidden="true">
+                    <Mail size={17} />
+                  </span>
                   <div>
                     <div className="contact-info-label">Business Email</div>
                     <a href={`mailto:${email}`} className="contact-info-link">
@@ -94,10 +92,9 @@ export function ContactSection({
 
               {hasAddress && (
                 <div className="contact-info-item">
-                  <MapPin
-                    size={19}
-                    style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                  />
+                  <span className="contact-info-icon" aria-hidden="true">
+                    <MapPin size={17} />
+                  </span>
                   <div>
                     <div className="contact-info-label">Business Address</div>
                     {addressLine1 && <div>{addressLine1}</div>}
@@ -111,10 +108,9 @@ export function ContactSection({
               )}
 
               <div className="contact-info-item">
-                <Clock
-                  size={19}
-                  style={{ color: 'var(--color-gold-champagne)', flexShrink: 0, marginTop: '3px' }}
-                />
+                <span className="contact-info-icon" aria-hidden="true">
+                  <Clock size={17} />
+                </span>
                 <div>
                   <div className="contact-info-label">Consultation Schedule</div>
                   {workingHours.map((line) => (

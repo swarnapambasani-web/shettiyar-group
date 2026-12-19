@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { heroMediaConfig } from '../data/media';
 import { scrollToSection, siteConfig } from '../data/siteConfig';
 
@@ -74,7 +75,13 @@ export function HomeHero({ onSelectClassification }) {
               }}
               className="hero__btn hero__btn--primary"
             >
-              Plan your event
+              <span className="hero__btn-copy">
+                <span className="hero__btn-kicker">01 · Start a Brief</span>
+                <span className="hero__btn-label">Plan your event</span>
+              </span>
+              <span className="hero__btn-icon" aria-hidden="true">
+                <ArrowUpRight size={17} />
+              </span>
             </a>
             <a
               href="#services"
@@ -85,7 +92,13 @@ export function HomeHero({ onSelectClassification }) {
               }}
               className="hero__btn hero__btn--secondary"
             >
-              Explore services
+              <span className="hero__btn-copy">
+                <span className="hero__btn-kicker">02 · 5 Practices</span>
+                <span className="hero__btn-label">Explore services</span>
+              </span>
+              <span className="hero__btn-icon" aria-hidden="true">
+                <ArrowUpRight size={17} />
+              </span>
             </a>
           </motion.div>
         </motion.div>

@@ -13,10 +13,10 @@ export const aboutData = {
     lead:
       'SHETTIYAR GROUP brings spatial design, hospitality flow, technical AV, and modern brand storytelling under one specialist studio—built around the room, the audience, and the moment.',
     highlights: [
-      { value: '5 Years', label: '2022–2026 Track Record' },
-      { value: '42', label: 'Projects Delivered' },
-      { value: '7', label: 'Specialist Leads' },
-      { value: '5', label: 'Core Practices' },
+      { value: '05', label: 'Years Active', note: '2022–2026 track record' },
+      { value: '42', label: 'Projects Delivered', note: 'Across all 5 practices' },
+      { value: '07', label: 'Specialist Leads', note: 'Dedicated on-site team' },
+      { value: '05', label: 'Core Practices', note: 'Live events & campaigns' },
     ],
     primaryImage: media.gardenBanquet,
     primaryAlt: 'Outdoor garden banquet styled with an illuminated candle-wall backdrop',

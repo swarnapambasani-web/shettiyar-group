@@ -24,6 +24,13 @@ const disciplineTargets = [
   },
 ];
 
+function getMonogram(name = '') {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'SG';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export function AboutSection({ onSelectClassification }) {
   const { story, disciplines } = aboutData;
   const prefersReduced = useReducedMotion();
@@ -88,8 +95,13 @@ export function AboutSection({ onSelectClassification }) {
               <dl className="about-highlights" aria-label="Company snapshot">
                 {story.highlights.map((item) => (
                   <div key={item.label} className="about-highlight-item">
-                    <dt className="about-highlight-item__label">{item.label}</dt>
                     <dd className="about-highlight-item__value">{item.value}</dd>
+                    <div className="about-highlight-item__copy">
+                      <dt className="about-highlight-item__label">{item.label}</dt>
+                      {item.note && (
+                        <span className="about-highlight-item__note">{item.note}</span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </dl>
@@ -192,22 +204,40 @@ export function AboutSection({ onSelectClassification }) {
           </Reveal>
 
           <div className="team-directory-grid">
-            {teamData.members.map((member, idx) => (
-              <Reveal key={member.id} delay={(idx % 4) * 0.05}>
-                <article className="team-directory-card">
-                  <div className="team-directory-card__top">
-                    <span className="team-directory-card__index">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="team-directory-card__role">{member.designation}</span>
-                  </div>
-                  <h4 className="team-directory-card__name">{member.name}</h4>
-                  {member.description && (
-                    <p className="team-directory-card__desc">{member.description}</p>
-                  )}
-                </article>
-              </Reveal>
-            ))}
+            {teamData.members.map((member, idx) => {
+              const isLeadRow = idx < 3;
+              return (
+                <Reveal
+                  key={member.id}
+                  className={`team-directory-slot ${
+                    isLeadRow ? 'team-directory-slot--lead' : 'team-directory-slot--coord'
+                  }`}
+                  delay={(idx % 4) * 0.05}
+                >
+                  <article
+                    className={`team-directory-card ${
+                      isLeadRow ? 'team-directory-card--lead' : ''
+                    }`}
+                  >
+                    <div className="team-directory-card__top">
+                      <span className="team-directory-card__monogram" aria-hidden="true">
+                        {getMonogram(member.name)}
+                      </span>
+                      <span className="team-directory-card__index">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <div className="team-directory-card__body">
+                      <span className="team-directory-card__role">{member.designation}</span>
+                      <h4 className="team-directory-card__name">{member.name}</h4>
+                      {member.description && (
+                        <p className="team-directory-card__desc">{member.description}</p>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </div>

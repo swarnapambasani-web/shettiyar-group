@@ -51,10 +51,34 @@
   --transition-base: 0.35s var(--ease-editorial);
   --transition-image: 0.85s var(--ease-editorial);
 
-  /* Elevation */
+  /* Elevation & Translucent Architectural Glass Surfaces */
   --shadow-gold: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 161, 59, 0.22);
   --shadow-soft: 0 18px 45px rgba(8, 8, 8, 0.14);
   --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.75);
+  --glass-surface: linear-gradient(
+    158deg,
+    rgba(28, 24, 18, 0.72) 0%,
+    rgba(14, 12, 10, 0.76) 52%,
+    rgba(9, 8, 7, 0.84) 100%
+  );
+  --glass-surface-elevated: linear-gradient(
+    155deg,
+    rgba(36, 30, 21, 0.78) 0%,
+    rgba(16, 14, 11, 0.82) 55%,
+    rgba(10, 9, 8, 0.9) 100%
+  );
+  --glass-surface-accent: linear-gradient(
+    145deg,
+    rgba(201, 161, 59, 0.14) 0%,
+    rgba(22, 19, 14, 0.8) 42%,
+    rgba(10, 9, 8, 0.9) 100%
+  );
+  --glass-border: rgba(201, 161, 59, 0.26);
+  --glass-border-hover: rgba(229, 199, 122, 0.62);
+  --glass-inner-rim: inset 0 1px 0 rgba(229, 199, 122, 0.16),
+    inset 0 0 0 1px rgba(229, 199, 122, 0.06);
+  --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.46), 0 1px 0 rgba(229, 199, 122, 0.12) inset;
+  --glass-shadow-hover: 0 28px 64px rgba(0, 0, 0, 0.6), 0 0 36px rgba(201, 161, 59, 0.14);
 }
 
 *,
