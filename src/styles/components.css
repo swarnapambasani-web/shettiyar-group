@@ -568,7 +568,8 @@
 .about-highlights {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  align-items: start;
+  gap: 1.25rem;
   margin: 0.35rem 0;
   padding: 1.25rem 0;
   border-top: 1px solid var(--border-gold);
@@ -578,12 +579,14 @@
 .about-highlight-item {
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.3rem;
+  justify-content: flex-end;
+  gap: 0.35rem;
 }
 
 .about-highlight-item__value {
   margin: 0;
   font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 600;
   line-height: 1.1;
@@ -592,6 +595,7 @@
 
 .about-highlight-item__label {
   font-size: 0.7rem;
+  line-height: 1.45;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-light-muted);
@@ -2067,10 +2071,13 @@
 }
 
 .journey-kpi__value {
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--color-white);
-  line-height: 1.2;
+  line-height: 1.12;
 }
 
 .journey-kpi__note {

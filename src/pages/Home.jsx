@@ -12,6 +12,7 @@ import { Testimonial } from '../components/Testimonial';
 import { GallerySection } from '../components/GallerySection';
 import { ContactSection } from '../components/ContactSection';
 import { scrollToSection } from '../data/siteConfig';
+import { showTestimonialsSection } from '../data/testimonials';
 import '../styles/home.css';
 
 const OBSERVED_SECTION_IDS = [
@@ -112,14 +113,14 @@ export function Home() {
 
         {/* 6. Gallery */}
         <GallerySection
-          tone="black"
+          tone={showTestimonialsSection ? 'black' : 'charcoal'}
           selectedCategory={selectedGalleryCategory}
           onCategoryChange={setSelectedGalleryCategory}
           onEnquireCategory={handleSelectServiceForQuote}
         />
 
-        {/* 7. Testimonials */}
-        <Testimonial tone="charcoal" onSelectService={handleSelectServiceForQuote} />
+        {/* 7. Testimonials (renders automatically once verified reviews are added) */}
+        {showTestimonialsSection && <Testimonial tone="charcoal" />}
 
         {/* 8. Contact Us */}
         <ContactSection

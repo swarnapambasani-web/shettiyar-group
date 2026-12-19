@@ -1,3 +1,5 @@
+import { showTestimonialsSection } from './testimonials';
+
 /**
  * Central Brand & Site Configuration — SHETTIYAR GROUP
  *
@@ -43,7 +45,7 @@ export const siteConfig = {
     { label: 'Our Journey', id: 'our-journey' },
     { label: 'Services', id: 'services' },
     { label: 'Gallery', id: 'gallery' },
-    { label: 'Testimonials', id: 'testimonials' },
+    ...(showTestimonialsSection ? [{ label: 'Testimonials', id: 'testimonials' }] : []),
     { label: 'Contact Us', id: 'contact' },
   ],
 };

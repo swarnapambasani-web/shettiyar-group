@@ -10,3 +10,6 @@ export const testimonialsNotice =
   'SHETTIYAR GROUP publishes client endorsements strictly with written client attribution. Verified partner quotes are added here once formally approved for publication.';
 
 export const testimonialsData = [];
+
+export const showTestimonialsSection =
+  hasVerifiedTestimonials && testimonialsData.length > 0;
